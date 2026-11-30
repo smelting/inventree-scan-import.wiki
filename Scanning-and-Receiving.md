@@ -1,0 +1,113 @@
+# Scanning and Receiving
+
+Open **Scan & Receive** in the top navigation bar. The page has four tabs: **Receive**, **Scanner setup**, **Remembered manufacturers** and **Remembered categories**.
+
+## The workflow
+
+1. **Choose a stock location** at the top of the Receive tab. The picker is searchable, and structural locations cannot be picked. The choice is kept in this browser until you change it. Until one is chosen, a notice says so and every **Receive** button is disabled.
+2. **Scan a bag.** The scanner types into the scan input. Each scan becomes a card, newest first.
+3. The plugin **decodes** the label, **looks it up** at DigiKey and **matches** it to your InvenTree data. Lookups run one at a time, oldest scan first. Each answer lands only on the card of the scan it was sent for.
+4. **Answer any question** on the card (yellow).
+5. Check the receive panel and press **Receive**.
+
+Scans are queued in order and none are dropped, even when you scan faster than the server answers.
+
+### Cards
+
+- A card's one-line summary shows its status (Queued, Looking up, or the outcome) and the part with its quantity.
+- Finished cards fold to that line, so a run of bags stays short. The newest scan and scans waiting for you stay open. Click any card to open or fold it.
+- A one-line session summary counts received, waiting and blocked scans.
+
+Every card shows:
+
+- the DigiKey identity: verified or not, the part numbers, and links;
+- lifecycle notices (for example, DigiKey lists the part as obsolete) and other notices;
+- any earlier answer the server no longer accepted;
+- the number of DigiKey requests left today;
+- the decoded label: supplier part number, MPN, quantity, lot, date code, country, warnings, and the raw scan as typed. Control characters are shown as GS, RS and EOT; a backtick stays a backtick.
+
+### Manual entry
+
+If a label will not scan, choose the supplier and type the supplier part number. A DigiKey part number that does not end in `-ND` gets a warning. Mouser and LCSC part numbers can be entered but are not looked up yet.
+
+### Typing next to a scanner
+
+Text boxes on the page (answers, quantity, picker searches) are for typing by hand. If a burst of keys at scanner speed lands in one of them, or a Ctrl chord or Alt code that only a scanner sends, it is moved to the scan input. The box keeps what you typed by hand.
+
+## Outcomes
+
+### Ready to receive
+
+| Card | Meaning |
+|---|---|
+| **Add stock to an existing part** (green) | InvenTree already has a part with this manufacturer and MPN. The card names it, with its IPN. |
+| **New part** (blue) | No InvenTree part has this manufacturer and MPN. Receiving creates it. |
+
+Both show a **receive panel** and stay open until received. The panel lists what will be created and what will be reused: manufacturer, part, manufacturer part, DigiKey supplier part, and the DigiKey supplier company. It also has:
+
+- a **category** picker for a new part: searchable, structural categories disabled. A remembered pick for the same DigiKey category is preselected and labelled **your earlier choice**. You can change it.
+- a **variant** picker when DigiKey did not know the label's own part number, so you say which DigiKey variant (cut tape, reel, and so on) the bag is;
+- the **quantity**, prefilled from the label. It must be a whole number above zero, in pieces;
+- a per-card **location** override.
+
+**Receive** is disabled while anything is missing, and the reasons are listed under it.
+
+### Questions (yellow)
+
+| Card | What to do |
+|---|---|
+| **DigiKey part number not found** | Type the MPN from the bag. DigiKey is then searched by MPN. |
+| **Pick the DigiKey product on the bag** | Up to 5 DigiKey products have exactly this MPN. Pick the one on the bag. If the card says the list may be incomplete, rescan or type the MPN instead. |
+| **Too many matches** | More than 5 products have this MPN. Type part of the manufacturer's name to narrow the list. |
+| **Pick the manufacturer** | No InvenTree manufacturer has DigiKey's name exactly. Pick one (similar names are listed first, with a filter for long lists) or choose **New manufacturer**. |
+| **Pick the InvenTree part** | Several InvenTree parts have this manufacturer and MPN. Pick the one to add stock to. |
+
+Answers accumulate and are re-sent with the scan. Nothing is preselected.
+
+### Blocked (red)
+
+Blocked cards never lead to receiving. Fix the cause, then rescan.
+
+| Card | Meaning |
+|---|---|
+| **Garbled scan — rescan this label** | Characters were lost on the way in. Nothing was looked up. See [[Scanner Setup]]. |
+| **Blocked: the label and DigiKey disagree** | The label's MPN differs from DigiKey's, or its DigiKey part number is not one of the product's variants. Both values are shown. |
+| **Blocked: an InvenTree supplier part disagrees with DigiKey** | A DigiKey supplier part in InvenTree with this part number names another MPN or manufacturer, or has no manufacturer part. Fix that record in InvenTree. Both sides are shown. |
+| **Blocked: the DigiKey supplier company is unclear** | Several suppliers look like DigiKey. Set **DigiKey supplier company** in the plugin settings. |
+| **Nothing to look up** | The label has neither a DigiKey part number nor an MPN. |
+| **Supplier not supported yet** | Mouser and LCSC are not supported yet. |
+| **DigiKey API credentials are not set** | See [[DigiKey API Setup]]. |
+| DigiKey errors | Refused credentials, rate limit, no answer, server error, rejected request, unreadable answer. A timeout, server error or rate limit offers **Retry**. |
+
+### Remembered choices on a card
+
+A manufacturer applied from an earlier pick is labelled **matched by your earlier choice**, with a **Forget this choice** button. Forgetting it looks the scan up again.
+
+## Receiving
+
+Nothing is written until you press **Receive**.
+
+- A pressed card is frozen until the answer arrives. It cannot be sent twice.
+- On success the card turns green and folds to one line, "Received N × MPN → location", with links to the stock item and the part (opened in a new tab).
+- The server checks everything again before writing. If the data changed since the card was shown (for example, someone else created the part meanwhile), the card shows the new identification and says so. Nothing is written.
+- A missing category, location, variant or quantity, or a missing InvenTree permission, is explained on the card. Missing permissions are listed by name. See [[Permissions]].
+- A network or HTTP error keeps the card so you can press **Receive** again. A retry of the same submission never writes a second stock item: if the first attempt did write, the retry is answered with that stock item.
+
+What exactly is written: [[What Gets Created in InvenTree]].
+
+## A bag already received
+
+If the bag was received before, the card leads with **This bag was already received**. Each earlier receipt shows its quantity, location, date and user, with **Open stock item to adjust or check out** (opened in a new tab). Do the adjustment there, in InvenTree.
+
+If it really is another bag with identical label data, press **Receive again anyway**, a secondary button below.
+
+How bags are recognised: [Duplicate bag detection](What-Gets-Created-in-InvenTree#duplicate-bag-detection).
+
+Adjusting or checking out stock directly from a rescan on this page is planned. See [[Roadmap]].
+
+## Remembered manufacturers and categories tabs
+
+- **Remembered manufacturers** lists each remembered manufacturer pick, with **Forget**.
+- **Remembered categories** lists the category picked for each DigiKey category, with **Forget**.
+
+After forgetting, you are asked again on the next scan. See [[How Matching Works]].
