@@ -39,10 +39,12 @@ Tolerance, Temp Coefficient, Impedance and Forward Voltage stay text on purpose:
 
 **Category parameters include parent categories.** When a part is created, InvenTree adds the templates attached to its category **and to every parent category** (InvenTree's `copy_category_parameters` walks the category's ancestors). So attach Package and Mounting once to a top category such as "Electronics", and Capacitance and Voltage Rating to "Capacitors" if your ceramic, electrolytic and tantalum categories sit under it. A template attached at two levels is added once. Templates marked unique are not copied. BinGoblin does this exactly as InvenTree's part form does, and only while the **Copy Category Parameter Templates** setting (`PART_CATEGORY_PARAMETERS`) is on, the default. A category parameter is filled from DigiKey when one of DigiKey's parameters matches it; otherwise it keeps its default value. It is never added twice.
 
+**Empty category parameters are left out.** A category parameter with no default value that DigiKey has nothing for (an electrolytic's ESR or Ripple Current on a ceramic, when both sit in one category) is removed from the new part again, and the received card lists it under "Left out empty category parameters". A parameter with a value, from DigiKey or from a category default, always stays. To keep the empty ones, as InvenTree's part form does, turn on the plugin setting **Keep empty category parameters** (`KEEP_EMPTY_CATEGORY_PARAMETERS`, off by default).
+
 ## How a DigiKey parameter finds its template
 
 1. **Same name.** A template whose name equals DigiKey's parameter name (trimmed, ignoring case) is filled. DigiKey's "Resistance" and "Tolerance" fill templates of those names. A name match always wins and cannot be remapped.
-2. **Mapped on the card.** Any other DigiKey parameter is listed under **N DigiKey parameters not filled** on the new part's card, collapsed below the parameters that will be filled. Each has a picker: **Map to** a template, or **Skip always**. For example, map DigiKey's "Package / Case" to Package and "Power (Watts)" to Power. The card updates at once to show the value that will be stored.
+2. **Mapped on the card.** Any other DigiKey parameter is listed under **N DigiKey parameters not filled** on the new part's card, collapsed below the parameters that will be filled. Each has a picker: **Map to** a template, or **Skip always**. For example, map DigiKey's "Package / Case" to Package and "Power (Watts)" to Power. The card updates at once to show the value as InvenTree will show it ("1500p F").
 3. **Remembered.** The pick is remembered when you press **Receive** and the part is created, keyed by DigiKey's parameter ID, so it applies to every later new part with that DigiKey parameter. A pick on a card you never receive is not remembered.
 
 The **Parameter mapping** tab lists every remembered mapping with who picked it and when, and **Forget** removes one. A mapping whose template was deleted, disabled or set to another model type is dropped the next time it would be used.
@@ -54,8 +56,24 @@ If two DigiKey parameters land on the same template, the first with a usable val
 A wrong number is never stored. When in doubt, the parameter is skipped and the card says why.
 
 - **Template without units:** DigiKey's text, trimmed, as DigiKey writes it (up to 500 characters).
-- **Template with units:** only one certain number with a known unit: Ohms/Ω, F, H, A/Amps, V, W, Hz, with an SI prefix (p, n, µ, m, k, M, G). "51 Ohms" becomes "51 ohm", "4.7 kOhms" "4.7 kohm", "0.1 µF" "0.1 uF", "2 Amps" "2 A". It must convert to the template's units: "10 V" is not stored in a template in ohm.
-- **Equivalent forms** such as "0.125W, 1/8W" are stored (as "0.125 W") only when every form is the same value.
+- **Template with units:** only one certain number with a known unit: Ohms/Ω, F, H, A/Amps, V, W, Hz, with an SI prefix (p, n, µ, m, k, M, G). It must convert to the template's units: "10 V" is not stored in a template in ohm.
+- **How a number is stored.** InvenTree shows a parameter as its value followed by the template's units, so BinGoblin stores what you would type into InvenTree yourself: the number with at most an SI prefix, no unit symbol. DigiKey's number and prefix are kept, never rescaled.
+
+  | DigiKey | Template units | Stored | InvenTree shows |
+  |---|---|---|---|
+  | 1500 pF | `F` | `1500p` | 1500p F |
+  | 0.1 µF | `F` | `0.1u` | 0.1u F |
+  | 100V | `V` | `100` | 100 V |
+  | 51 Ohms | `ohm` | `51` | 51 ohm |
+  | 4.7 kOhms | `ohm` | `4.7k` | 4.7k ohm |
+  | 10 mOhm | `ohm` | `10m` | 10m ohm |
+  | 2 Amps | `A` | `2` | 2 A |
+  | 500 mA | `A` | `500m` | 500m A |
+  | 0.125W, 1/8W | `W` | `0.125` | 0.125 W |
+  | 1500 pF | `pF` | `1500` | 1500 pF |
+
+  `10m` in an ohm template is 10 milliohm, not 10 metres, and `1M` is a megaohm: InvenTree reads the value together with the template's units. Every stored value is read back with InvenTree's own unit conversion first and must give exactly DigiKey's number; otherwise the parameter is skipped and the card says why. A template whose units carry a prefix (`pF`) only takes values with that same prefix: "1.5 nF" is skipped there rather than rescaled. Give such templates plain units (`F`) to take every value.
+- **Equivalent forms** such as "0.125W, 1/8W" are stored (as `0.125`) only when every form is the same value.
 - **Skipped into a template with units:** values with a test condition (`@`), a tolerance (`±`), a range ("-55°C ~ 155°C", "1 to 2"), "Variable", a number without a unit, or a unit BinGoblin does not read for certain.
 - **Always skipped:** empty values, "-", "Not Applicable", "N/A".
 - **Checkbox templates** take only Yes or No (stored as True/False). **Templates with choices** take only a value that is exactly one of the choices.
