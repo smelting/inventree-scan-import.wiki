@@ -9,6 +9,7 @@
 **Reference**
 - [[How Matching Works]]
 - [[What Gets Created in InvenTree]]
+- [[Parameters]]
 - [[Permissions]]
 - [[Supported Labels]]
 - [[FAQ and Troubleshooting]]

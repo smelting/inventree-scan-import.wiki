@@ -13,7 +13,6 @@
 These are out of scope for now. They may come later:
 
 - pricing;
-- part parameters;
 - undo of a receive from the plugin;
 - an override for a label that disagrees with DigiKey.
 

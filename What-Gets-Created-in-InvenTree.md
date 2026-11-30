@@ -15,11 +15,16 @@ Only what is missing is created. Existing records are reused.
 | **Part** | For a new part | Name = the MPN exactly as DigiKey has it. Description = DigiKey's product description (up to 250 characters). Purchaseable, component, active. In the category you picked. Created by you. |
 | **Datasheet attachment** | For a new part, when DigiKey has a datasheet | A link attachment on the part (the file is not downloaded). An invalid link is skipped, with a notice. |
 | **Part image** | For a new part, when the **Add product photos to new parts** setting is on (the default) and DigiKey has a product photo | DigiKey's product photo, downloaded once and set as the part image, with InvenTree's thumbnail and preview. See below. |
+| **Part parameters** | For a new part | First the templates of the part's category and its parent categories, as InvenTree adds them to a new part (while **Copy Category Parameter Templates** is on). Then DigiKey's parameters, in the templates with the same name or the one you mapped them to, only when the value is certain. A category parameter is filled, never duplicated. See [[Parameters]]. |
 | **Manufacturer part** | For a new part | The manufacturer and MPN, linked to the part. |
 | **DigiKey supplier part** | Unless one is reused | SKU = the DigiKey part number, DigiKey's packaging name, the DigiKey product page link and the description, linked to the manufacturer part. |
 | **Stock item** | Always, one per bag | See below. |
 
-Not created: pricing, part parameters. An existing part's image is never changed.
+Not created: pricing, parameter templates. An existing part's image and parameters are never changed.
+
+## Part parameters
+
+Parameters are written inside the receive's transaction, each in its own savepoint. If InvenTree's validation refuses one value (for example a unique template whose value another part already has), only that parameter is skipped and the received card shows a notice. Any other error undoes the whole receive. What was filled and skipped is recorded in the stock item's metadata under `part_parameters`. Without `part.change` no parameter is written, and the bag is still received. Rules for values and mapping: [[Parameters]].
 
 ## The part image
 
@@ -61,6 +66,7 @@ The rest of the label goes into the stock item's metadata, under the key `bingob
 | `receipt_key` | A name for this bag, used for duplicate detection (below) |
 | `received_at`, `received_by_username` | When and by whom |
 | `plugin_version` | The plugin version that wrote it |
+| `part_parameters` | The parameters filled (`filled`) and skipped with why (`skipped`), for a new part |
 | `receive_id`, `created_record_ids` | Used to answer a retried submission with what it wrote, instead of writing again |
 
 ### Stock history
@@ -105,4 +111,4 @@ InvenTree's own validation also runs on every record. If InvenTree, or another v
 
 ## Remembered choices
 
-On a successful receive, the category you picked for a new part is remembered for its DigiKey category. On any other outcome nothing is written, not even a remembered choice. See [[How Matching Works]].
+On a successful receive, the category you picked for a new part is remembered for its DigiKey category, and each parameter you mapped on the card is remembered for its DigiKey parameter. On any other outcome nothing is written, not even a remembered choice. See [[How Matching Works]].

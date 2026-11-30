@@ -1,6 +1,6 @@
 # Scanning and Receiving
 
-Open **Scan & Receive** in the top navigation bar. The page has four tabs: **Receive**, **Scanner setup**, **Remembered manufacturers** and **Remembered categories**.
+Open **Scan & Receive** in the top navigation bar. The page has five tabs: **Receive**, **Scanner setup**, **Remembered manufacturers**, **Remembered categories** and **Parameter mapping**.
 
 ## The workflow
 
@@ -49,6 +49,7 @@ Both show a **receive panel** and stay open until received. The panel lists what
 - a **variant** picker when DigiKey did not know the label's own part number, so you say which DigiKey variant (cut tape, reel, and so on) the bag is;
 - the **quantity**, prefilled from the label. It must be a whole number above zero, in pieces;
 - a per-card **location** override;
+- for a new part, **Part parameters from DigiKey**: the InvenTree parameters that will be filled, with the value each gets. Below it, collapsed, **N DigiKey parameters not filled**, each with the reason and a picker to **Map to** a template or **Skip always**. See [[Parameters]].
 - for a new part, a line with a small thumbnail saying DigiKey's product photo will be added to the part as its image (unless the **Add product photos to new parts** setting is off).
 
 **Receive** is disabled while anything is missing, and the reasons are listed under it.
@@ -89,7 +90,7 @@ A manufacturer applied from an earlier pick is labelled **matched by your earlie
 Nothing is written until you press **Receive**.
 
 - A pressed card is frozen until the answer arrives. It cannot be sent twice.
-- On success the card turns green and folds to one line, "Received N × MPN → location", with links to the stock item and the part (opened in a new tab). Its details say whether DigiKey's photo was added to a new part. If it was not (for example, the download timed out), a notice says why; the part and stock are received anyway.
+- On success the card turns green and folds to one line, "Received N × MPN → location", with links to the stock item and the part (opened in a new tab). Its details say whether DigiKey's photo was added to a new part, and how many part parameters were filled. If it was not (for example, the download timed out), a notice says why; the part and stock are received anyway.
 - The server checks everything again before writing. If the data changed since the card was shown (for example, someone else created the part meanwhile), the card shows the new identification and says so. Nothing is written.
 - A missing category, location, variant or quantity, or a missing InvenTree permission, is explained on the card. Missing permissions are listed by name. See [[Permissions]].
 - A network or HTTP error keeps the card so you can press **Receive** again. A retry of the same submission never writes a second stock item: if the first attempt did write, the retry is answered with that stock item.
@@ -106,9 +107,10 @@ How bags are recognised: [Duplicate bag detection](What-Gets-Created-in-InvenTre
 
 Adjusting or checking out stock directly from a rescan on this page is planned. See [[Roadmap]].
 
-## Remembered manufacturers and categories tabs
+## Remembered manufacturers, categories and parameter mappings tabs
 
 - **Remembered manufacturers** lists each remembered manufacturer pick, with **Forget**.
 - **Remembered categories** lists the category picked for each DigiKey category, with **Forget**.
+- **Parameter mapping** lists the template (or "skipped always") picked for each DigiKey parameter, with **Forget**.
 
 After forgetting, you are asked again on the next scan. See [[How Matching Works]].
