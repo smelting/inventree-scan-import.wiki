@@ -10,7 +10,8 @@ The plugin works with a USB 2D barcode scanner in **HID keyboard-wedge** mode: t
 - Use its **fastest keyboard speed**.
 - Prefer the **USB cable** over a 2.4 GHz dongle or Bluetooth.
 
-### The separator problem
+<details>
+<summary>The separator problem: how scanners type GS, RS and EOT</summary>
 
 A DigiKey DataMatrix carries the control characters GS, RS and EOT between its fields. A keyboard has no keys for them, so each scanner has its own way of typing them. The plugin accepts several:
 
@@ -25,18 +26,25 @@ The backtick is sent as a key position. On a mismatched layout, or a layout wher
 
 If your scanner can replace a character with another, set it to replace GS (ASCII 29, hex 1D) with a backtick and to type no control characters at all. That is what the C750 profile below does.
 
+</details>
+
 ## NETUM C750: guided setup
 
 Open **Scan & Receive > Scanner setup**. The wizard shows exactly one setup code on screen at a time, because the C750 reads whichever code is closest to its aim.
+
+![The Scanner setup tab: Check my scanner and Configure step by step](images/tab-scanner-setup.png)
 
 - **Check my scanner** reads the keyboard speed and the replacement rule from the scanner, then judges a test scan. It changes nothing. When everything passes, the page says **Scanner is configured**.
 - **Configure step by step** runs each step in two phases:
   - *Set:* scan the set code, then press **I scanned it (it beeped)**.
   - *Check:* scan the read code. The scanner types its reply, which is judged as soon as its Enter arrives. A passed check moves on after about a second. A failed check says what is wrong and leads back to the set code. With no reply after 6 seconds, the page hints to scan the code shown.
 
+![Step 1 of Configure step by step: the set code for the factory keyboard speed, and I scanned it (it beeped)](images/tab-scanner-setup-step.png)
+
 The stepper above the wizard marks the passed steps, and you can jump back to any step. Every keystroke on this tab goes to the wizard, even when focus has drifted elsewhere on the page. Nothing typed on this tab reaches the Receive queue.
 
-### The steps
+<details>
+<summary>The steps, their codes and expected replies</summary>
 
 | Step | Set code | Read code | Expected reply |
 |---|---|---|---|
@@ -46,7 +54,10 @@ The stepper above the wizard marks the passed steps, and you can jump back to an
 | 4. Control characters as plain keys | `$KEY#M3` (control characters below 0x20 are not typed at all) | `$DATA#700A#` | exactly `` -` ``, with no Alt key presses |
 | Test scan | a DigiKey 2D label | | `` [)>06`P…`1P…`…`20Z000… `` and Enter, in one burst of about 1 second, with no Alt and no control characters |
 
-### C750 replies
+</details>
+
+<details>
+<summary>C750 replies</summary>
 
 Each reply ends with Enter.
 
@@ -61,6 +72,8 @@ Each reply ends with Enter.
 | `$LAN#` | `Language=EN` | |
 | `$KB#OS` | `Windows` | |
 
+</details>
+
 ### C750 pitfalls
 
 - **`%KB#SP?` is not a read code.** The manual lists it as "read keyboard speed", but it sets the slowest speed (15). The page never shows it. The real read code is `%KB#SP`. If labels arrive in slow bursts, run step 1 again.
@@ -69,7 +82,8 @@ Each reply ends with Enter.
 - **Undo** (collapsed at the bottom of the tab) shows the factory codes one at a time: `$KEY#M0` (control characters as Alt codes again) and `$DATA#7000#` (no replacement).
 - Long, dense Code 128 symbols (about 40 characters) do not scan off a monitor. The setup codes are at most 18 characters and drawn on whole device pixels.
 
-### Test scan advice
+<details>
+<summary>Test scan advice</summary>
 
 | Problem found in the test scan | Advice |
 |---|---|
@@ -79,18 +93,12 @@ Each reply ends with Enter.
 | Not a 2D label (no `[)>` header) | Scan the square DataMatrix on a DigiKey bag |
 | Garbled | Rescan; if it happens again, use the USB cable |
 
+</details>
+
 ## Adding a scanner profile
 
 Scanner profiles are data, in `frontend/src/scannerSetupProfiles.ts`. A profile lists the steps (a set code, a read code and a function that judges the reply), the undo codes and the advice per test-scan problem. Contributions for other scanner models are welcome. See [[Development]].
 
 ## Garbled scans
 
-Keyboard-wedge scanners sometimes lose characters on the way in. Typical damage:
-
-- a shifted header (`{)>` instead of `[)>`), which is repaired automatically;
-- dropped, repeated or reordered characters;
-- a truncated tail.
-
-The plugin checks each field against its character rules. A scan that breaks them is shown as a red **Garbled scan — rescan this label** card. Its fields appear only struck through, under an "unreliable, not used" disclosure, and it is never looked up or received. Rescan the label.
-
-If garbled scans are frequent, see [[FAQ and Troubleshooting]].
+A scan that lost characters on the way in becomes a red **Garbled scan** card and is never looked up or received. See [Garbled scans](FAQ-and-Troubleshooting#garbled-scans).

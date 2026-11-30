@@ -4,13 +4,14 @@
 - [[Installation]]
 - [[DigiKey API Setup]]
 - [[Scanner Setup]]
+- [[Parameters]]
 - [[Scanning and Receiving]]
-- [[Check Mode]]
+- [[Check Mode]] (stock check, part check)
+- [Garbled scans](FAQ-and-Troubleshooting#garbled-scans)
 
 **Reference**
 - [[How Matching Works]]
 - [[What Gets Created in InvenTree]]
-- [[Parameters]]
 - [[Permissions]]
 - [[Supported Labels]]
 - [[FAQ and Troubleshooting]]

@@ -103,6 +103,16 @@ Log a scan in Chrome on Windows with a page that writes `+Xms keydown key=... co
 
 Add it to `bingoblin/tests/barcode_payloads.py`, byte for byte, with a test. Anonymise order and invoice numbers.
 
+## Wiki screenshots
+
+The screenshots in this wiki are taken by a script, not by hand:
+
+```bash
+./scripts/take_wiki_screenshots.sh ../inventree-bingoblin.wiki/images
+```
+
+It uses the browser-test environment, a throwaway InvenTree on port 8791 and the fake DigiKey, so nothing reaches DigiKey. It receives, stock-checks and part-checks a hand-written 1500 pF capacitor (`e2e/wiki_screenshot_digikey_responses/`) with dummy order numbers, and writes small 256-colour PNGs at a 1280×900 viewport. The scenes are in `e2e/wiki_screenshots.py`; it is not a `test_*.py` file, so CI never runs it. Look at every image before committing it to the wiki.
+
 ## Live DigiKey smoke check
 
 `scripts/digikey_api_smoke.py` is an opt-in live check. It reads `DIGIKEY_CLIENT_ID` and `DIGIKEY_CLIENT_SECRET` from a `.env` file in the repository root (ignored by git; never commit it). It prints only HTTP status, rate-limit headers and identity fields, never a credential or token.

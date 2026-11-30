@@ -15,12 +15,15 @@ The plugin uses client credentials (two-legged OAuth). There is no DigiKey login
 
 Open **Admin Center > Plugins > BinGoblin** and set:
 
+![BinGoblin's plugin settings: DigiKey client ID and secret, the DigiKey supplier company, Add product photos to parts and Keep empty category parameters](images/plugin-settings.png)
+
 | Setting | Key | Value |
 |---|---|---|
 | DigiKey client ID | `DIGIKEY_CLIENT_ID` | the app's Client ID |
 | DigiKey client secret | `DIGIKEY_CLIENT_SECRET` | the app's Client Secret |
 | DigiKey supplier company | `DIGIKEY_SUPPLIER_COMPANY` | optional, see below |
-| Add product photos to new parts | `DOWNLOAD_PART_PHOTOS` | on by default; see [[What Gets Created in InvenTree]] |
+| Add product photos to parts | `DOWNLOAD_PART_PHOTOS` | on by default; see [[What Gets Created in InvenTree]] |
+| Keep empty category parameters | `KEEP_EMPTY_CATEGORY_PARAMETERS` | off by default; see [[Parameters]] |
 
 - Both credentials are **protected settings**. InvenTree shows them as `***` and never sends them back to the browser.
 - Whitespace around them is ignored.

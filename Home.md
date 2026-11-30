@@ -1,33 +1,48 @@
 # BinGoblin for InvenTree
 
-BinGoblin is an InvenTree plugin. You scan the bags from your component orders with a USB barcode scanner, and it receives them into InvenTree stock. There is no purchase order and no typing.
+Scan the bags from your component orders with a USB barcode scanner. BinGoblin looks each one up at DigiKey, matches it to your InvenTree parts and receives it into stock. There is no purchase order and no typing.
 
-It is for people who build many boards and order many loose components. Today it reads DigiKey labels. Mouser and LCSC are planned.
+![The Scan & Receive page after scanning a DigiKey bag: the card shows what Receive will create, the part parameters from DigiKey, the category and the quantity](images/hero-scan-page-with-receive-plan.png)
+
+## Three modes, one scan page
+
+A toggle at the top of **Scan & Receive** picks what a scan does.
+
+| Mode | A scan... | Read more |
+|---|---|---|
+| **Receive** | creates the part if needed and adds the bag as a new stock item | [[Scanning and Receiving]] |
+| **Stock check** | finds the bag's stock item so you can record what you counted | [[Check Mode]] |
+| **Part check** | compares the part's parameters and photo with DigiKey and fixes what you tick | [[Check Mode]] |
+
+Stock check and part check need **version 0.5.0** or later.
 
 ## The working principle
 
 - **Identity first.** Getting the component right matters more than anything else.
 - **The MPN is canonical.** The manufacturer part number, together with the manufacturer, identifies a part. Supplier part numbers come second.
 - **Nothing is guessed.** Values are compared exactly. A similar name is a suggestion, never a match.
-- **You decide when the plugin is not sure.** It asks on the scan card, and it never writes anything until you press **Receive**.
-
-## Status
-
-| Supplier | Decode labels | Look up and match | Receive |
-|---|---|---|---|
-| DigiKey | Yes | Yes | Yes |
-| Mouser | Planned | Planned | Planned |
-| LCSC | Planned | Planned | Planned |
-
-Version 0.3.0 completed milestone 3 (receiving). Version 0.5.0 adds [[Check Mode]]: stock check and part check. See [[Roadmap]].
+- **You decide when the plugin is not sure.** It asks on the scan card, and it writes nothing until you press **Receive**, **Record count** or **Apply ticked changes**.
 
 ## Start here
 
 1. [[Installation]]
 2. [[DigiKey API Setup]]
-3. [[Scanner Setup]]
-4. [[Scanning and Receiving]]
-5. [[Check Mode]]: count a bag's stock item, or compare its part with DigiKey and fix it.
+3. [[Scanner Setup]]: set up the scanner, with a guided wizard for the NETUM C750.
+4. [[Parameters]]: create the parameter templates DigiKey's values fill.
+5. [[Scanning and Receiving]]
+6. [[Check Mode]]
+
+Something wrong? See [[FAQ and Troubleshooting]].
+
+## Status
+
+| Supplier | Decode labels | Look up and match | Receive | Check |
+|---|---|---|---|---|
+| DigiKey | Yes | Yes | Yes | Yes (0.5.0) |
+| Mouser | Planned | Planned | Planned | Planned |
+| LCSC | Planned | Planned | Planned | Planned |
+
+See [[Roadmap]].
 
 ## Reference
 
@@ -35,6 +50,5 @@ Version 0.3.0 completed milestone 3 (receiving). Version 0.5.0 adds [[Check Mode
 - [[What Gets Created in InvenTree]]: every record and field the plugin writes.
 - [[Permissions]]: which InvenTree roles a user needs.
 - [[Supported Labels]]: the label formats and fields the plugin reads.
-- [[FAQ and Troubleshooting]]
 - [[Design Decisions]]: the rules the plugin follows, and why.
-- [[Development]]: running the tests and the dev server.
+- [[Development]]: running the tests, the dev server and the wiki screenshots.

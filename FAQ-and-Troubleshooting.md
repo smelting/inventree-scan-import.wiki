@@ -1,14 +1,31 @@
 # FAQ and Troubleshooting
 
-## Scanning
+## Garbled scans
 
-**Scans come out garbled (red cards).**
-Characters were dropped or changed between the scanner and the browser.
+![A red Garbled scan card: the quantity could not be located because the tail of the scan is missing](images/garbled-scan-card.png)
+
+Characters were dropped or changed between the scanner and the browser. Rescan the label. If it keeps happening:
+
 - Connect the scanner with its **USB cable**, not the 2.4 GHz dongle or Bluetooth.
 - Set the scanner to its **fastest keyboard speed**.
 - Make sure the scanner never types **Alt codes**. On Windows an Alt+Numpad code can leave Shift or Alt stuck.
 - Check that the scanner's **keyboard layout** matches the computer's.
 - On a NETUM C750, run **Check my scanner** on the Scanner setup tab.
+
+<details>
+<summary>How a garbled scan is recognised</summary>
+
+Keyboard-wedge scanners sometimes lose characters on the way in. Typical damage:
+
+- a shifted header (`{)>` instead of `[)>`), which is repaired automatically;
+- dropped, repeated or reordered characters;
+- a truncated tail.
+
+The plugin checks each field against its character rules. A scan that breaks them is shown as a red **Garbled scan — rescan this label** card. Its fields appear only struck through, under an "unreliable, not used" disclosure, and it is never looked up or received. Rescan the label.
+
+</details>
+
+## Scanning
 
 **Labels arrive slowly, in chunks.**
 The keyboard speed is too slow. On a C750, run step 1 of the setup again. Never scan `%KB#SP?`: despite the manual, it sets the slowest speed.
@@ -76,6 +93,17 @@ So that each bag's lot and date code stay traceable. InvenTree can merge stock i
 
 **Where are the date code and country of origin?**
 In the stock item's metadata, under `bingoblin`, and in its stock history note. See [[What Gets Created in InvenTree]].
+
+## Check mode
+
+**"This bag cannot be checked": InvenTree has no part for it yet.**
+Press **Switch this card to Receive** to receive it instead. See [[Check Mode]].
+
+**The stock check lists several stock items.**
+BinGoblin did not receive this bag, or received it twice. Pick the stock item you counted.
+
+**A count of 0 is refused.**
+InvenTree deletes that stock item when it runs out. Remove it in InvenTree instead.
 
 ## Install
 

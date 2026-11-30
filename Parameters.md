@@ -2,14 +2,14 @@
 
 A new part gets DigiKey's parameters (resistance, tolerance, package, ...) as InvenTree part parameters, so you can sort and filter parts by value. BinGoblin only **fills templates you made**; it never creates a template. An existing part's parameters are never touched: only a receive that creates the part writes them.
 
+![A New part card listing the part parameters DigiKey fills, with the DigiKey parameters not filled below them](images/receive-plan-new-part.png)
+
 ## Set up templates
 
 1. Open **Admin Center > Parameters** and add a template per value you want.
 2. Set **Model Type** to **Part**, or leave it empty (a template with no model type applies to every model). Templates for other models, and disabled templates, are never used.
 3. Give numeric templates **units**, so InvenTree can compare values: `ohm`, `F`, `H`, `A`, `V`, `W`. Leave units empty for text values.
 4. Optionally attach templates to part categories (**Admin Center > Part Categories**, category parameters), so every new part of that category gets them.
-
-### Starter set
 
 | Template | Units |
 |---|---|
@@ -23,7 +23,8 @@ A new part gets DigiKey's parameters (resistance, tolerance, package, ...) as In
 
 Tolerance, Temp Coefficient, Impedance and Forward Voltage stay text on purpose: DigiKey writes them as "±1%", "±100ppm/°C" or with a test condition ("600 Ohms @ 100 MHz", "1.1 V @ 1 A"), which is not one number in one unit.
 
-### Per part type
+<details>
+<summary>Templates per part type</summary>
 
 | Part type | Templates |
 |---|---|
@@ -37,11 +38,24 @@ Tolerance, Temp Coefficient, Impedance and Forward Voltage stay text on purpose:
 | Diodes: Zener | Zener Voltage, Power, Tolerance, Package, Mounting |
 | Diodes: LEDs | Color, Forward Voltage, Current Rating, Package, Mounting |
 
+</details>
+
+<details>
+<summary>Category parameters, parent categories and empty ones</summary>
+
 **Category parameters include parent categories.** When a part is created, InvenTree adds the templates attached to its category **and to every parent category** (InvenTree's `copy_category_parameters` walks the category's ancestors). So attach Package and Mounting once to a top category such as "Electronics", and Capacitance and Voltage Rating to "Capacitors" if your ceramic, electrolytic and tantalum categories sit under it. A template attached at two levels is added once. Templates marked unique are not copied. BinGoblin does this exactly as InvenTree's part form does, and only while the **Copy Category Parameter Templates** setting (`PART_CATEGORY_PARAMETERS`) is on, the default. A category parameter is filled from DigiKey when one of DigiKey's parameters matches it; otherwise it keeps its default value. It is never added twice.
 
 **Empty category parameters are left out.** A category parameter with no default value that DigiKey has nothing for (an electrolytic's ESR or Ripple Current on a ceramic, when both sit in one category) is removed from the new part again, and the received card lists it under "Left out empty category parameters". A parameter with a value, from DigiKey or from a category default, always stays. To keep the empty ones, as InvenTree's part form does, turn on the plugin setting **Keep empty category parameters** (`KEEP_EMPTY_CATEGORY_PARAMETERS`, off by default).
 
+The received card lists what was left out:
+
+![A received card with the line: Left out empty category parameter DigiKey has no value for: ESR](images/receive-received-card.png)
+
+</details>
+
 ## How a DigiKey parameter finds its template
+
+![The Parameter mapping tab: each remembered DigiKey parameter, the template it fills, who picked it and when, with Forget](images/tab-parameter-mapping.png)
 
 1. **Same name.** A template whose name equals DigiKey's parameter name (trimmed, ignoring case) is filled. DigiKey's "Resistance" and "Tolerance" fill templates of those names. A name match always wins and cannot be remapped.
 2. **Mapped on the card.** Any other DigiKey parameter is listed under **N DigiKey parameters not filled** on the new part's card, collapsed below the parameters that will be filled. Each has a picker: **Map to** a template, or **Skip always**. For example, map DigiKey's "Package / Case" to Package and "Power (Watts)" to Power. The card updates at once to show the value as InvenTree will show it ("1500p F").
@@ -54,6 +68,9 @@ If two DigiKey parameters land on the same template, the first with a usable val
 ## Which values are stored
 
 A wrong number is never stored. When in doubt, the parameter is skipped and the card says why.
+
+<details>
+<summary>The storage rules, with examples</summary>
 
 - **Template without units:** DigiKey's text, trimmed, as DigiKey writes it (up to 500 characters).
 - **Template with units:** only one certain number with a known unit: Ohms/Ω, F, H, A/Amps, V, W, Hz, with an SI prefix (p, n, µ, m, k, M, G). It must convert to the template's units: "10 V" is not stored in a template in ohm.
@@ -79,6 +96,8 @@ A wrong number is never stored. When in doubt, the parameter is skipped and the 
 - **Checkbox templates** take only Yes or No (stored as True/False). **Templates with choices** take only a value that is exactly one of the choices.
 
 If InvenTree itself refuses a value when it is saved (for example a template marked unique, whose value another part already has), only that parameter is skipped and the received card shows a notice; the rest of the receive goes through. Any other error undoes the whole receive.
+
+</details>
 
 ## Permission
 

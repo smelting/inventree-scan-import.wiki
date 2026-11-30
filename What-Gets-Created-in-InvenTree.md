@@ -14,7 +14,7 @@ Only what is missing is created. Existing records are reused.
 | **Manufacturer company** | When you chose **New manufacturer** | DigiKey's manufacturer name, manufacturer (not supplier). It is remembered under DigiKey's manufacturer ID for later scans. |
 | **Part** | For a new part | Name = the MPN exactly as DigiKey has it. Description = DigiKey's product description (up to 250 characters). Purchaseable, component, active. In the category you picked. Created by you. |
 | **Datasheet attachment** | For a new part, when DigiKey has a datasheet | A link attachment on the part (the file is not downloaded). An invalid link is skipped, with a notice. |
-| **Part image** | For a new part, when the **Add product photos to new parts** setting is on (the default) and DigiKey has a product photo | DigiKey's product photo, downloaded once and set as the part image, with InvenTree's thumbnail and preview. See below. |
+| **Part image** | For a new part, when the **Add product photos to parts** setting is on (the default) and DigiKey has a product photo | DigiKey's product photo, downloaded once and set as the part image, with InvenTree's thumbnail and preview. See below. |
 | **Part parameters** | For a new part | First the templates of the part's category and its parent categories, as InvenTree adds them to a new part (while **Copy Category Parameter Templates** is on). Then DigiKey's parameters, in the templates with the same name or the one you mapped them to, only when the value is certain. A category parameter is filled, never duplicated. See [[Parameters]]. |
 | **Manufacturer part** | For a new part | The manufacturer and MPN, linked to the part. |
 | **DigiKey supplier part** | Unless one is reused | SKU = the DigiKey part number, DigiKey's packaging name, the DigiKey product page link and the description, linked to the manufacturer part. |
@@ -35,7 +35,7 @@ The photo is downloaded only after the receive's transaction has committed. The 
 - The file must be a JPEG, PNG, WebP or GIF image (only the first frame of a GIF is kept). It is decoded and saved again, which drops metadata such as EXIF, and shrunk to at most 2048 pixels per side. JPEG stays JPEG; everything else becomes PNG.
 - The file is named after the MPN, under InvenTree's `part_images/`.
 - A retried submission does not download again.
-- Turn it off with the **Add product photos to new parts** plugin setting.
+- Turn it off with the **Add product photos to parts** plugin setting.
 
 ## The stock item
 
