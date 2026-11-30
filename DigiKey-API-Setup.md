@@ -20,12 +20,14 @@ Open **Admin Center > Plugins > BinGoblin** and set:
 | DigiKey client ID | `DIGIKEY_CLIENT_ID` | the app's Client ID |
 | DigiKey client secret | `DIGIKEY_CLIENT_SECRET` | the app's Client Secret |
 | DigiKey supplier company | `DIGIKEY_SUPPLIER_COMPANY` | optional, see below |
+| Add product photos to new parts | `DOWNLOAD_PART_PHOTOS` | on by default; see [[What Gets Created in InvenTree]] |
 
 - Both credentials are **protected settings**. InvenTree shows them as `***` and never sends them back to the browser.
 - Whitespace around them is ignored.
 - A change applies at the next scan. No restart is needed. The plugin keeps one DigiKey client per server process and reuses its access token.
 - Until both are set, every scan answers: "DigiKey API credentials are not set — add them in Admin Center > Plugins > BinGoblin".
 - Error messages never contain the credentials or tokens.
+- **Add product photos to new parts**: when a receive creates a part, DigiKey's product photo becomes its part image. Photos are downloaded only over https from `mm.digikey.com`. Turn it off if you do not want part images. Existing parts are never changed.
 
 ## The DigiKey supplier company
 

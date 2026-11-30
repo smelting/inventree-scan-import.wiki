@@ -59,7 +59,8 @@ When the user picks an existing manufacturer for a DigiKey manufacturer whose na
 | New manufacturer | A company with DigiKey's manufacturer name, marked as a manufacturer. Its DigiKey ID is remembered. |
 | Supplier part | Reused when one exists for the label's DigiKey part number. Otherwise created with that number, DigiKey's packaging name, the product link and the description. If the label's number was unknown to DigiKey, the user picks which variant the bag is. If InvenTree has no DigiKey supplier company, the first receive creates one named "DigiKey". |
 | Atomicity | Everything for one bag is written in one transaction, or nothing is. Concurrent receives are serialised so nothing is created twice. |
-| Out of scope for now | Pricing, part parameters, images and undo. The datasheet is attached to a new part as a link. |
+| Part image | A new part gets DigiKey's product photo as its image, downloaded after the receive has committed, so the download never holds the lock and a failed receive leaves no file. Only https from DigiKey's photo host, at most about 10 s and 5 MB, decoded and re-encoded so only a clean JPEG or PNG is stored. A photo problem is a notice, never a failed receive. Existing parts are never changed. A setting turns it off. |
+| Out of scope for now | Pricing, part parameters and undo. The datasheet is attached to a new part as a link. |
 
 ## Later
 

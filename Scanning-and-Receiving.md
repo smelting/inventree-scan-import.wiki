@@ -48,7 +48,8 @@ Both show a **receive panel** and stay open until received. The panel lists what
 - a **category** picker for a new part: searchable, structural categories disabled. A remembered pick for the same DigiKey category is preselected and labelled **your earlier choice**. You can change it.
 - a **variant** picker when DigiKey did not know the label's own part number, so you say which DigiKey variant (cut tape, reel, and so on) the bag is;
 - the **quantity**, prefilled from the label. It must be a whole number above zero, in pieces;
-- a per-card **location** override.
+- a per-card **location** override;
+- for a new part, a line with a small thumbnail saying DigiKey's product photo will be added to the part as its image (unless the **Add product photos to new parts** setting is off).
 
 **Receive** is disabled while anything is missing, and the reasons are listed under it.
 
@@ -88,7 +89,7 @@ A manufacturer applied from an earlier pick is labelled **matched by your earlie
 Nothing is written until you press **Receive**.
 
 - A pressed card is frozen until the answer arrives. It cannot be sent twice.
-- On success the card turns green and folds to one line, "Received N × MPN → location", with links to the stock item and the part (opened in a new tab).
+- On success the card turns green and folds to one line, "Received N × MPN → location", with links to the stock item and the part (opened in a new tab). Its details say whether DigiKey's photo was added to a new part. If it was not (for example, the download timed out), a notice says why; the part and stock are received anyway.
 - The server checks everything again before writing. If the data changed since the card was shown (for example, someone else created the part meanwhile), the card shows the new identification and says so. Nothing is written.
 - A missing category, location, variant or quantity, or a missing InvenTree permission, is explained on the card. Missing permissions are listed by name. See [[Permissions]].
 - A network or HTTP error keeps the card so you can press **Receive** again. A retry of the same submission never writes a second stock item: if the first attempt did write, the retry is answered with that stock item.
