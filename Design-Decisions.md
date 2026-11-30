@@ -59,12 +59,25 @@ When the user picks an existing manufacturer for a DigiKey manufacturer whose na
 | New manufacturer | A company with DigiKey's manufacturer name, marked as a manufacturer. Its DigiKey ID is remembered. |
 | Supplier part | Reused when one exists for the label's DigiKey part number. Otherwise created with that number, DigiKey's packaging name, the product link and the description. If the label's number was unknown to DigiKey, the user picks which variant the bag is. If InvenTree has no DigiKey supplier company, the first receive creates one named "DigiKey". |
 | Atomicity | Everything for one bag is written in one transaction, or nothing is. Concurrent receives are serialised so nothing is created twice. |
-| Part image | A new part gets DigiKey's product photo as its image, downloaded after the receive has committed, so the download never holds the lock and a failed receive leaves no file. Only https from DigiKey's photo host, at most about 10 s and 5 MB, decoded and re-encoded so only a clean JPEG or PNG is stored. A photo problem is a notice, never a failed receive. Existing parts are never changed. A setting turns it off. |
-| Part parameters | A new part's DigiKey parameters fill existing templates only (enabled, model type Part or none); templates are never created. Same name (trimmed, any case) fills; any other DigiKey parameter can be mapped on the card to a template or to "skip always", remembered by DigiKey's ParameterId on a committed receive, listed and forgettable. Values with units only when certain (one number, a known unit, every equivalent form agreeing); text templates take DigiKey's text. Category parameters are added as InvenTree does and updated, never duplicated. Each parameter has its own savepoint: a refused value is a notice, any other error undoes the receive. Existing parts are never changed, and parameters never affect matching. See [[Parameters]]. |
+| Part image | A new part gets DigiKey's product photo as its image, downloaded after the receive has committed, so the download never holds the lock and a failed receive leaves no file. Only https from DigiKey's photo host, at most about 10 s and 5 MB, decoded and re-encoded so only a clean JPEG or PNG is stored. A photo problem is a notice, never a failed receive. A receive never changes an existing part; [[Check Mode]] can. A setting turns it off. |
+| Part parameters | A new part's DigiKey parameters fill existing templates only (enabled, model type Part or none); templates are never created. Same name (trimmed, any case) fills; any other DigiKey parameter can be mapped on the card to a template or to "skip always", remembered by DigiKey's ParameterId on a committed receive, listed and forgettable. Values with units only when certain (one number, a known unit, every equivalent form agreeing); text templates take DigiKey's text. Category parameters are added as InvenTree does and updated, never duplicated. Each parameter has its own savepoint: a refused value is a notice, any other error undoes the receive. A receive never changes an existing part ([[Check Mode]] can), and parameters never affect matching. See [[Parameters]]. |
 | Out of scope for now | Pricing and undo. The datasheet is attached to a new part as a link. |
+
+## Check mode
+
+See [[Check Mode]].
+
+| Topic | Rule |
+|---|---|
+| Identity | The same as receiving: the DigiKey supplier part, else MPN + manufacturer. Anything uncertain is refused with a reason, never guessed. A part that does not exist is offered Receive. Picking another part than the label's supplier part names blocks. |
+| Stock item | The one BinGoblin received this exact bag into (receipt metadata). Otherwise the user picks from the part's countable stock items. A receipt of this bag on another part blocks. |
+| Count | Typed by the user; the field starts empty, with a one-click "use label quantity". Written with InvenTree's stocktake, so a "Stock counted" history entry names the plugin and the user. 0 is refused where InvenTree would delete the item. |
+| Parameters | Previewed; nothing is written until Apply. Missing and reformat (same value, other text) are ticked; different values are shown side by side and unticked. A ticked row is written only while its value is still what the user saw. One savepoint per parameter. |
+| Photo | Add is ticked for a part without an image; replace is unticked. The same download rules as receiving. |
+| Retries | A client id per submission; a retry answers what was written and writes nothing. |
 
 ## Later
 
-- Adjusting or checking out stock from a rescan on the scan page itself is planned for a later milestone. Until then, the duplicate card links to the stock item in InvenTree.
+- Checking out stock from a rescan on the scan page is planned for later; stock counts are done in [[Check Mode]]. A part check button on the part page and a bulk part check may reuse the same code.
 - Mouser and LCSC labels are milestone 4.
 - An override for a label that disagrees with DigiKey may come later.

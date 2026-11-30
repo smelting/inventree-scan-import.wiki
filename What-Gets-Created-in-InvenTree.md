@@ -20,7 +20,7 @@ Only what is missing is created. Existing records are reused.
 | **DigiKey supplier part** | Unless one is reused | SKU = the DigiKey part number, DigiKey's packaging name, the DigiKey product page link and the description, linked to the manufacturer part. |
 | **Stock item** | Always, one per bag | See below. |
 
-Not created: pricing, parameter templates. An existing part's image and parameters are never changed.
+Not created: pricing, parameter templates. A receive never changes an existing part's image or parameters; a part check in [[Check Mode]] writes only what you tick.
 
 ## Part parameters
 

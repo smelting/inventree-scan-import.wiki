@@ -23,6 +23,15 @@ Superusers have every permission.
 
 A typical setup: give the people who receive parts `stock.add` and `part.add`, and `purchase_order.add` if they may create new manufacturers.
 
+## Roles needed to check
+
+| Permission | Needed for |
+|---|---|
+| `stock.change` | **Stock check**: recording a count |
+| `part.change` | **Part check**: writing parameters and the photo |
+
+Without it, the card still shows the plan, lists the missing permission and refuses Apply. See [[Check Mode]].
+
 ## Remembered choices
 
 Any signed-in user can see the **Remembered manufacturers**, **Remembered categories** and **Parameter mapping** tabs, and can forget an entry there. The plugin does not restrict this to a role.

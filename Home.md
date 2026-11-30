@@ -19,7 +19,7 @@ It is for people who build many boards and order many loose components. Today it
 | Mouser | Planned | Planned | Planned |
 | LCSC | Planned | Planned | Planned |
 
-Version 0.3.0 completes milestone 3 (receiving). See [[Roadmap]].
+Version 0.3.0 completed milestone 3 (receiving). Version 0.5.0 adds [[Check Mode]]: stock check and part check. See [[Roadmap]].
 
 ## Start here
 
@@ -27,6 +27,7 @@ Version 0.3.0 completes milestone 3 (receiving). See [[Roadmap]].
 2. [[DigiKey API Setup]]
 3. [[Scanner Setup]]
 4. [[Scanning and Receiving]]
+5. [[Check Mode]]: count a bag's stock item, or compare its part with DigiKey and fix it.
 
 ## Reference
 

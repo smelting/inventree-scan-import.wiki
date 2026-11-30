@@ -5,6 +5,7 @@
 - [[DigiKey API Setup]]
 - [[Scanner Setup]]
 - [[Scanning and Receiving]]
+- [[Check Mode]]
 
 **Reference**
 - [[How Matching Works]]

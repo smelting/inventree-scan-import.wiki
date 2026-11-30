@@ -27,7 +27,7 @@ Open **Admin Center > Plugins > BinGoblin** and set:
 - A change applies at the next scan. No restart is needed. The plugin keeps one DigiKey client per server process and reuses its access token.
 - Until both are set, every scan answers: "DigiKey API credentials are not set — add them in Admin Center > Plugins > BinGoblin".
 - Error messages never contain the credentials or tokens.
-- **Add product photos to new parts**: when a receive creates a part, DigiKey's product photo becomes its part image. Photos are downloaded only over https from `mm.digikey.com`. Turn it off if you do not want part images. Existing parts are never changed.
+- **Add product photos to parts**: when a receive creates a part, DigiKey's product photo becomes its part image, and [[Check Mode]] offers it for existing parts. Photos are downloaded only over https from `mm.digikey.com`. Turn it off if you do not want part images.
 
 ## The DigiKey supplier company
 

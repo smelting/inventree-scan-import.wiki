@@ -6,7 +6,8 @@
 | 2 | DigiKey API lookup and matching to InvenTree: manufacturer + MPN first, then supplier part number, no fuzzy merging; remembered manufacturer choices | Done |
 | 3 | Receive: atomic creation of manufacturer, part, manufacturer part, supplier part and stock item, or stock added to an existing part; remembered categories; sticky stock location; duplicate bag detection | Done in 0.3.0 |
 | 4 | Mouser and LCSC labels | Planned |
-| Later | Adjust or check out stock from a rescan, directly on the scan page | Planned |
+| 5 | [[Check Mode]]: stock check and part check on the scan page | Done in 0.5.0 |
+| Later | Part check button on the part page, bulk part check, check out stock from a rescan | Planned |
 
 ## Not planned yet
 
