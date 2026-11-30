@@ -17,4 +17,4 @@ These are out of scope for now. They may come later:
 - undo of a receive from the plugin;
 - an override for a label that disagrees with DigiKey.
 
-Ideas and requests are welcome as [issues](https://github.com/smelting/inventree-scan-import/issues).
+Ideas and requests are welcome as [issues](https://github.com/smelting/inventree-bingoblin/issues).

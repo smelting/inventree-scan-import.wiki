@@ -13,7 +13,7 @@ The plugin uses client credentials (two-legged OAuth). There is no DigiKey login
 
 ## Enter the credentials in InvenTree
 
-Open **Admin Center > Plugins > Scan & Import** and set:
+Open **Admin Center > Plugins > BinGoblin** and set:
 
 | Setting | Key | Value |
 |---|---|---|
@@ -24,7 +24,7 @@ Open **Admin Center > Plugins > Scan & Import** and set:
 - Both credentials are **protected settings**. InvenTree shows them as `***` and never sends them back to the browser.
 - Whitespace around them is ignored.
 - A change applies at the next scan. No restart is needed. The plugin keeps one DigiKey client per server process and reuses its access token.
-- Until both are set, every scan answers: "DigiKey API credentials are not set — add them in Admin Center > Plugins > Scan & Import".
+- Until both are set, every scan answers: "DigiKey API credentials are not set — add them in Admin Center > Plugins > BinGoblin".
 - Error messages never contain the credentials or tokens.
 
 ## The DigiKey supplier company

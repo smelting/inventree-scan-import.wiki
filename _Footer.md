@@ -1,1 +1,1 @@
-[Scan & Import](https://github.com/smelting/inventree-scan-import) · MIT license · [Report an issue](https://github.com/smelting/inventree-scan-import/issues)
+[BinGoblin](https://github.com/smelting/inventree-bingoblin) · MIT license · [Report an issue](https://github.com/smelting/inventree-bingoblin/issues)

@@ -34,7 +34,7 @@ Every bag becomes its **own new stock item**. Bags are never merged into an exis
 
 ### Metadata
 
-The rest of the label goes into the stock item's metadata, under the key `scan_import`. It is visible through InvenTree's metadata API.
+The rest of the label goes into the stock item's metadata, under the key `bingoblin`. It is visible through InvenTree's metadata API.
 
 | Key | Content |
 |---|---|
@@ -56,7 +56,7 @@ The rest of the label goes into the stock item's metadata, under the key `scan_i
 The stock item's creation entry in InvenTree's stock history names you as the user. Its note reads like:
 
 ```text
-Received by the Scan & Import plugin (scan-import) for <user>: DigiKey <part number>, lot <lot>, date code <date code>, country of origin <country>, sales order <order>, invoice <invoice>
+Received by the BinGoblin plugin (bingoblin) for <user>: DigiKey <part number>, lot <lot>, date code <date code>, country of origin <country>, sales order <order>, invoice <invoice>
 ```
 
 Fields that the label lacks are left out. InvenTree caps history notes at 512 characters. If InvenTree's audit log is turned off, no history entry is written.

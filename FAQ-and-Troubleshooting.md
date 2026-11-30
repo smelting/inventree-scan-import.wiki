@@ -31,7 +31,7 @@ Not yet. They are planned for milestone 4. See [[Roadmap]].
 ## Lookup
 
 **"DigiKey API credentials are not set".**
-Enter the client ID and secret in **Admin Center > Plugins > Scan & Import**. See [[DigiKey API Setup]].
+Enter the client ID and secret in **Admin Center > Plugins > BinGoblin**. See [[DigiKey API Setup]].
 
 **"DigiKey refused the credentials".**
 Check that the app is a **Production** app subscribed to **Product Information v4**, and that the ID and secret were copied whole.
@@ -75,7 +75,7 @@ Not from the plugin. Delete or adjust the created records in InvenTree. The stoc
 So that each bag's lot and date code stay traceable. InvenTree can merge stock items later. See [[Design Decisions]].
 
 **Where are the date code and country of origin?**
-In the stock item's metadata, under `scan_import`, and in its stock history note. See [[What Gets Created in InvenTree]].
+In the stock item's metadata, under `bingoblin`, and in its stock history note. See [[What Gets Created in InvenTree]].
 
 ## Install
 

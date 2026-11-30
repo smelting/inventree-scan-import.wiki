@@ -5,8 +5,8 @@
 You need `git`, [`uv`](https://docs.astral.sh/uv/) and network access. For the frontend, Node.js and npm.
 
 ```bash
-git clone https://github.com/smelting/inventree-scan-import.git
-cd inventree-scan-import
+git clone https://github.com/smelting/inventree-bingoblin.git
+cd inventree-bingoblin
 scripts/create_inventree_test_environment.sh
 ```
 
@@ -16,19 +16,19 @@ This clones InvenTree 1.7.4 into `.dev/`, creates a uv virtual environment (Pyth
 
 ```bash
 scripts/run_tests.sh                                                        # full suite, InvenTree's test runner, sqlite
-scripts/run_tests.sh inventree_scan_import.tests.test_plugin_integration   # one module
+scripts/run_tests.sh bingoblin.tests.test_plugin_integration   # one module
 ```
 
 Unit tests that need no InvenTree database (decoding, the DigiKey client and lookup, matching):
 
 ```bash
-.dev/venv/bin/python -m unittest inventree_scan_import.tests.test_barcode_decoding \
-    inventree_scan_import.tests.test_digikey_api_client inventree_scan_import.tests.test_digikey_api_identity_check \
-    inventree_scan_import.tests.test_digikey_label_lookup inventree_scan_import.tests.test_inventree_matching \
-    inventree_scan_import.tests.test_identify_label
+.dev/venv/bin/python -m unittest bingoblin.tests.test_barcode_decoding \
+    bingoblin.tests.test_digikey_api_client bingoblin.tests.test_digikey_api_identity_check \
+    bingoblin.tests.test_digikey_label_lookup bingoblin.tests.test_inventree_matching \
+    bingoblin.tests.test_identify_label
 ```
 
-No test reaches DigiKey. They answer from recorded responses in `inventree_scan_import/tests/digikey_api_responses/` through a scripted transport. Those responses were scrubbed of account, pricing-agreement and trace data before they were committed.
+No test reaches DigiKey. They answer from recorded responses in `bingoblin/tests/digikey_api_responses/` through a scripted transport. Those responses were scrubbed of account, pricing-agreement and trace data before they were committed.
 
 ## Frontend
 
@@ -36,7 +36,7 @@ No test reaches DigiKey. They answer from recorded responses in `inventree_scan_
 cd frontend
 npm install
 npm test          # unit tests (node --test)
-npm run build     # tsc -b && vite build --emptyOutDir, writes into inventree_scan_import/static
+npm run build     # tsc -b && vite build --emptyOutDir, writes into bingoblin/static
 npm run dev       # vite dev server using vite.dev.config.ts
 ```
 
@@ -48,14 +48,14 @@ React and Mantine come from the InvenTree frontend at runtime and are externals 
 scripts/start_inventree_dev_server.sh
 ```
 
-This prepares, idempotently, and runs a throwaway InvenTree at `http://127.0.0.1:8765` with the plugin active. Sign in as `admin` with password `scan-import-e2e-throwaway`. Preparation runs migrations, creates the admin user, enables URL and interface plugin integration, activates the plugin, collects static files, and downloads InvenTree's prebuilt web frontend once (`invoke frontend-download --tag 1.7.4`). Data lives in `.dev/e2e-data` (sqlite).
+This prepares, idempotently, and runs a throwaway InvenTree at `http://127.0.0.1:8765` with the plugin active. Sign in as `admin` with password `bingoblin-e2e-throwaway`. Preparation runs migrations, creates the admin user, enables URL and interface plugin integration, activates the plugin, collects static files, and downloads InvenTree's prebuilt web frontend once (`invoke frontend-download --tag 1.7.4`). Data lives in `.dev/e2e-data` (sqlite).
 
 Every DigiKey API call from this server is answered from the recorded test responses (`e2e/fake_digikey_api.py`, installed by `scripts/run_inventree_server_with_fake_digikey.py`). So you can scan the test labels end to end without DigiKey credentials.
 
 To use the live DigiKey API instead:
 
 ```bash
-SCAN_IMPORT_DEV_SERVER_DIGIKEY=live scripts/start_inventree_dev_server.sh
+BINGOBLIN_DEV_SERVER_DIGIKEY=live scripts/start_inventree_dev_server.sh
 ```
 
 Then enter real credentials in its plugin settings. The identify browser tests refuse to run against such a server.
@@ -65,7 +65,7 @@ Options:
 | Variable | Effect |
 |---|---|
 | `BROWSER_TEST_SERVER_PORT` | Port (default 8765) |
-| `SCAN_IMPORT_BUNDLE_GIT_REF=<ref>` | Serve the frontend bundle as committed at a git ref, instead of the working tree |
+| `BINGOBLIN_BUNDLE_GIT_REF=<ref>` | Serve the frontend bundle as committed at a git ref, instead of the working tree |
 
 ## Browser tests
 
@@ -74,7 +74,7 @@ Playwright tests in `e2e/` type scans into the real Scan & Receive page of the t
 ```bash
 scripts/run_browser_tests.sh                                  # start InvenTree if needed, run e2e/ headless, stop it
 scripts/run_browser_tests.sh -k recorded -x                   # extra arguments go to pytest (--headed, -k, -x, ...)
-SCAN_IMPORT_BUNDLE_GIT_REF=<ref> scripts/run_browser_tests.sh # test the bundle as committed at a git ref
+BINGOBLIN_BUNDLE_GIT_REF=<ref> scripts/run_browser_tests.sh # test the bundle as committed at a git ref
 BROWSER_TEST_CPU_THROTTLING_RATE=6 scripts/run_browser_tests.sh   # slow the page's CPU like a weak PC
 ```
 
@@ -85,7 +85,7 @@ If Chromium lacks system libraries and you have no root, `scripts/provide_chromi
 ### Where the test scans come from
 
 - `e2e/recordings/*.json`: real scanner sessions captured in Chrome on Windows. Each holds the keystrokes with their timing, the barcode they type, and every browser event logged. `e2e/test_keystroke_replay_fidelity.py` checks that the replay fires exactly those events.
-- `keystrokes_typing_barcode()` in `e2e/keystroke_scripts.py`: any barcode string, for example from `inventree_scan_import/tests/barcode_payloads.py`, with a separator mode (Alt code delivered only as keypress, Alt-code glyph inserted, control character inserted, Ctrl chord) and an inter-key delay.
+- `keystrokes_typing_barcode()` in `e2e/keystroke_scripts.py`: any barcode string, for example from `bingoblin/tests/barcode_payloads.py`, with a separator mode (Alt code delivered only as keypress, Alt-code glyph inserted, control character inserted, Ctrl chord) and an inter-key delay.
 
 `e2e/test_scanner_setup_tab.py` screenshots every setup barcode at device scale 1, 1.25 and 2 and decodes it with zxing-cpp, which must return its exact content.
 
@@ -101,7 +101,7 @@ Log a scan in Chrome on Windows with a page that writes `+Xms keydown key=... co
 
 ### Adding a misbehaving scan
 
-Add it to `inventree_scan_import/tests/barcode_payloads.py`, byte for byte, with a test. Anonymise order and invoice numbers.
+Add it to `bingoblin/tests/barcode_payloads.py`, byte for byte, with a test. Anonymise order and invoice numbers.
 
 ## Live DigiKey smoke check
 
@@ -118,19 +118,19 @@ The backend is split so that most logic runs without Django.
 
 | Path | Content |
 |---|---|
-| `inventree_scan_import/plugin.py` | Plugin registration, settings, URLs, the page route and the navigation item |
-| `inventree_scan_import/scanner/` | Pure-Python decoding: keyboard-wedge normalisation, ISO/IEC 15434 envelope, DigiKey parsing, garbled-scan detection |
-| `inventree_scan_import/suppliers/digikey_api/` | DigiKey Product Information v4 client, no Django: token, transport, rate limit, products, the label-versus-DigiKey identity check (`identity_check.py`), the full lookup with follow-up answers (`label_lookup.py`), one client per process (`client_provider.py`) |
-| `inventree_scan_import/receiving/` | Identification without Django (`identify_label.py`, `inventree_matching.py`, `manufacturer_similarity.py`), the response JSON, the InvenTree database adapter and remembered manufacturers (`django_catalog.py`), remembered categories, the receive plan (`receive_plan.py`) and the writer (`receive_writer.py`) |
-| `inventree_scan_import/api/` | REST views: scan, identify, receive, pickers and remembered choices |
-| `inventree_scan_import/static/` | The built frontend bundle |
+| `bingoblin/plugin.py` | Plugin registration, settings, URLs, the page route and the navigation item |
+| `bingoblin/scanner/` | Pure-Python decoding: keyboard-wedge normalisation, ISO/IEC 15434 envelope, DigiKey parsing, garbled-scan detection |
+| `bingoblin/suppliers/digikey_api/` | DigiKey Product Information v4 client, no Django: token, transport, rate limit, products, the label-versus-DigiKey identity check (`identity_check.py`), the full lookup with follow-up answers (`label_lookup.py`), one client per process (`client_provider.py`) |
+| `bingoblin/receiving/` | Identification without Django (`identify_label.py`, `inventree_matching.py`, `manufacturer_similarity.py`), the response JSON, the InvenTree database adapter and remembered manufacturers (`django_catalog.py`), remembered categories, the receive plan (`receive_plan.py`) and the writer (`receive_writer.py`) |
+| `bingoblin/api/` | REST views: scan, identify, receive, pickers and remembered choices |
+| `bingoblin/static/` | The built frontend bundle |
 | `frontend/src/` | The Scan & Receive page (`ReceivePage.tsx`), scan and receive queues, outcome presentation, the receive panel, the remembered-choice tabs, keyboard-wedge capture and scanner-burst diversion, the Scanner setup tab, scanner profiles as data (`scannerSetupProfiles.ts`), test-scan diagnosis, and a Code 128 encoder |
 | `e2e/` | Playwright browser tests, keystroke recordings, CDP keystroke replay, the fake DigiKey API |
 | `scripts/` | Environment setup, test runners, dev server |
 
 ## REST API
 
-All endpoints are under `/plugin/scan-import/`, need a signed-in user and speak JSON. They are internal to the page and may change between versions.
+All endpoints are under `/plugin/bingoblin/`, need a signed-in user and speak JSON. They are internal to the page and may change between versions.
 
 | Method | Path | Purpose |
 |---|---|---|

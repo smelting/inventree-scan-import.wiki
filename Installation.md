@@ -4,9 +4,9 @@
 
 - InvenTree 1.7.0 or later, with plugins enabled. In Docker that means `INVENTREE_PLUGINS_ENABLED=True` in the container environment.
 - Python 3.11 or later (whatever your InvenTree runs).
-- No Node.js. The frontend bundle is prebuilt into the package (`inventree_scan_import/static`).
+- No Node.js. The frontend bundle is prebuilt into the package (`bingoblin/static`).
 
-Package name: `inventree-scan-import`. Python module: `inventree_scan_import`. Plugin slug: `scan-import`.
+Package name: `inventree-bingoblin`. Python module: `bingoblin`. Plugin slug: `bingoblin`.
 
 The package is installed from the git repository.
 
@@ -17,8 +17,8 @@ The package is installed from the git repository.
 
    | Field | Value |
    |---|---|
-   | Package Name | `inventree-scan-import` |
-   | Source URL | `git+https://github.com/smelting/inventree-scan-import.git` |
+   | Package Name | `inventree-bingoblin` |
+   | Source URL | `git+https://github.com/smelting/inventree-bingoblin.git` |
    | Version | leave empty |
 
    The Source URL must start with `git+https://`. A plain `https://` URL is treated as a package index, not a git repository, and the install fails.
@@ -32,10 +32,10 @@ The install fails with "plugin installation is disabled" when `INVENTREE_PLUGIN_
 1. Add one line to `plugins.txt` in the InvenTree data directory (the directory that holds `config.yaml`):
 
    ```text
-   inventree-scan-import @ git+https://github.com/smelting/inventree-scan-import.git
+   inventree-bingoblin @ git+https://github.com/smelting/inventree-bingoblin.git
    ```
 
-   A built wheel placed in the data directory also works, for example `/path/to/data/inventree_scan_import-<version>-py3-none-any.whl`.
+   A built wheel placed in the data directory also works, for example `/path/to/data/bingoblin-<version>-py3-none-any.whl`.
 2. Restart the server and worker containers with **Check Plugins on Startup** enabled, or install right away:
 
    ```bash
@@ -47,7 +47,7 @@ The install fails with "plugin installation is disabled" when `INVENTREE_PLUGIN_
 In the Python environment InvenTree runs in:
 
 ```bash
-pip install git+https://github.com/smelting/inventree-scan-import.git
+pip install git+https://github.com/smelting/inventree-bingoblin.git
 ```
 
 Then restart the InvenTree server and worker.
@@ -57,7 +57,7 @@ Then restart the InvenTree server and worker.
 1. In **Admin Center > Plugin settings**, enable:
    - **Enable URL integration** (`ENABLE_PLUGINS_URL`)
    - **Enable interface integration** (`ENABLE_PLUGINS_INTERFACE`)
-2. In **Admin Center > Plugins**, find **Scan & Import** and activate it.
+2. In **Admin Center > Plugins**, find **BinGoblin** and activate it.
 3. Collect the plugin's static files. InvenTree copies them only for plugins that are already active, so a plugin that was installed first and activated afterwards has none yet:
 
    ```bash
@@ -67,7 +67,7 @@ Then restart the InvenTree server and worker.
    ```
 
    Restarting the server and worker containers does the same while **Check Plugins on Startup** is enabled.
-4. Reload the web page. **Scan & Receive** appears in the top navigation bar. The page lives at `/web/plugin/scan-import/receive`.
+4. Reload the web page. **Scan & Receive** appears in the top navigation bar. The page lives at `/web/plugin/bingoblin/receive`.
 
 Next: [[DigiKey API Setup]].
 
@@ -76,7 +76,7 @@ Next: [[DigiKey API Setup]].
 To pin a version instead of tracking `main`, append a tag or commit hash to the URL:
 
 ```text
-git+https://github.com/smelting/inventree-scan-import.git@<tag-or-commit>
+git+https://github.com/smelting/inventree-bingoblin.git@<tag-or-commit>
 ```
 
 ## Upgrading
@@ -87,7 +87,7 @@ Reinstall with the same URL (or a newer tag), then run `invoke static` and resta
 
 | Symptom | Cause and fix |
 |---|---|
-| "Failed to load module: .../static/plugins/scan-import/ReceivePage.js" | Static files were not collected. Run `invoke static`. |
+| "Failed to load module: .../static/plugins/bingoblin/ReceivePage.js" | Static files were not collected. Run `invoke static`. |
 | No **Scan & Receive** item in the navigation bar | URL or interface integration is off, or the plugin is not active. |
 | "plugin installation is disabled" | `INVENTREE_PLUGIN_NOINSTALL` is set, or plugins are not enabled. Use `plugins.txt`. |
 | The plugin disappears after a container restart | **Check Plugins on Startup** is off, so `plugins.txt` was not reinstalled. |

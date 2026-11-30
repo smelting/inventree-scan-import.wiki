@@ -1,6 +1,6 @@
-# Scan & Import for InvenTree
+# BinGoblin for InvenTree
 
-Scan & Import is an InvenTree plugin. You scan the bags from your component orders with a USB barcode scanner, and it receives them into InvenTree stock. There is no purchase order and no typing.
+BinGoblin is an InvenTree plugin. You scan the bags from your component orders with a USB barcode scanner, and it receives them into InvenTree stock. There is no purchase order and no typing.
 
 It is for people who build many boards and order many loose components. Today it reads DigiKey labels. Mouser and LCSC are planned.
 
