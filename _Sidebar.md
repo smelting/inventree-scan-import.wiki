@@ -3,6 +3,7 @@
 **Getting started**
 - [[Installation]]
 - [[DigiKey API Setup]]
+- [[LCSC]]
 - [[Scanner Setup]]
 - [[Starter Categories]]
 - [[Parameters]]

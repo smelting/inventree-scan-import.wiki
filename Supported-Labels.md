@@ -6,9 +6,9 @@
 | DigiKey | Prepacked bag: 2D DataMatrix, `11Z` = `PREPACK` | Supported |
 | DigiKey | 1D barcode with only the DigiKey part number (`…-ND`) | Supported |
 | Mouser | 2D label | Planned (milestone 4) |
-| LCSC | 2D label | Planned (milestone 4) |
+| LCSC | QR code on the bag `{pc:C…,pm:…,qty:…}` | Supported (0.6.0) |
 
-Scanning a Mouser or LCSC label today shows an error and asks for manual entry. A Mouser or LCSC part number typed by hand is accepted but not looked up, so it cannot be received yet.
+Scanning a Mouser label today shows an error and asks for manual entry. A Mouser part number typed by hand is accepted but not looked up, so it cannot be received yet.
 
 ## DigiKey 2D labels
 
@@ -49,6 +49,35 @@ Some scanners drop the GS separators. For picked labels, the plugin then recover
 
 A scan that is only a DigiKey part number (it ends in `-ND`) is accepted. It has no MPN, quantity or lot, so the quantity must be typed and duplicates cannot be detected.
 
+## LCSC QR labels
+
+An LCSC bag's QR code is a list of `key:value` pairs, separated by commas and wrapped in braces:
+
+```
+{pbn:PICK0000000001,on:SO00000000001,pc:C17168,pm:0402WGF0000TCE,qty:10000,mc:,cc:1,pdi:10000001}
+```
+
+(The order and pick numbers here are dummies.)
+
+| Key | Meaning | Used for |
+|---|---|---|
+| `pc` | LCSC part number (`C` + digits). Required. | Supplier part SKU, LCSC lookup |
+| `pm` | Manufacturer part number (MPN) | Identity check: must equal LCSC's MPN |
+| `qty` | Quantity, in pieces | Prefilled receive quantity |
+| `on` | LCSC sales order | Duplicate detection, metadata |
+| `pbn` | Pick batch | Duplicate detection, metadata |
+| `mc`, `cc`, `pdi`, `hp`, `wc` | Meaning not known | Kept verbatim in metadata, not used |
+
+An unknown key is kept with a warning. A label without `pc` is not an LCSC label BinGoblin can use.
+
+### Rules
+
+- Pairs are split only at a comma followed by a key and a colon, so an MPN with a comma in it survives.
+- `pc`, `pm`, `qty`, `on` and `pbn` are each checked against their character rules. A value that breaks them marks the scan garbled; values are never repaired.
+- A scanner whose Shift is out of step changes the structure characters. Only the unambiguous ones are put back, with a warning: `[` `]` for the braces, `;` for a colon. A key in capitals or a `<` in place of a comma means Shift was held while the scanner typed, which may have changed the values too, so the scan is marked garbled.
+
+See [[LCSC]] for the lookup and what gets received.
+
 ## Manual entry
 
-Choose a supplier and type the supplier part number. A DigiKey part number that does not end in `-ND` gets a warning. No format check is made for Mouser and LCSC.
+Choose a supplier and type the supplier part number. A DigiKey part number that does not end in `-ND` gets a warning. An LCSC part number must be `C` followed by digits, and is looked up like a scanned one. No format check is made for Mouser.

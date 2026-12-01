@@ -24,6 +24,17 @@ These are the rules the plugin follows. They put correct component identity abov
 | DigiKey account ID | Not set. Lookups use public pricing. |
 | Credentials | Protected plugin settings in the Admin Center. |
 
+## LCSC lookup
+
+| Topic | Rule |
+|---|---|
+| Source | LCSC's public product data, by C-number only. No account, no search by MPN. |
+| Identity | LCSC's answer must be for the scanned C-number, and its MPN must equal the label's `pm` exactly; otherwise the card is blocked. |
+| Failures | Off, rate limited, unreachable, server error, unreadable answer, not found: each blocks with its reason. Nothing is guessed from the label alone. |
+| Shared code | LCSC answers are mapped onto the same product model as DigiKey's, so matching, plans, receiving and check mode are one code path with a supplier profile. |
+| Memory | Remembered manufacturers, categories and parameter mappings are per supplier: supplier ids are not comparable. |
+| Politeness | A User-Agent naming BinGoblin only, 10 s timeout, 30 lookups a minute, 15-minute cache. |
+
 ## Matching to existing InvenTree data
 
 | Situation | Rule |
@@ -79,5 +90,5 @@ See [[Check Mode]].
 ## Later
 
 - Checking out stock from a rescan on the scan page is planned for later; stock counts are done in [[Check Mode]]. A part check button on the part page and a bulk part check may reuse the same code.
-- Mouser and LCSC labels are milestone 4.
+- Mouser labels are the rest of milestone 4.
 - An override for a label that disagrees with DigiKey may come later.

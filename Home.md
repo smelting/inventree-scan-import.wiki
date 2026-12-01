@@ -1,6 +1,6 @@
 # BinGoblin for InvenTree
 
-Scan the bags from your component orders with a USB barcode scanner. BinGoblin looks each one up at DigiKey, matches it to your InvenTree parts and receives it into stock. There is no purchase order and no typing.
+Scan the bags from your component orders with a USB barcode scanner. BinGoblin looks each one up at DigiKey or LCSC, matches it to your InvenTree parts and receives it into stock. There is no purchase order and no typing.
 
 ![The Scan & Receive page after scanning a DigiKey bag: the card shows what Receive will create, the part parameters from DigiKey, the category and the quantity](images/hero-scan-page-with-receive-plan.png)
 
@@ -12,7 +12,7 @@ A toggle at the top of **Scan & Receive** picks what a scan does.
 |---|---|---|
 | **Receive** | creates the part if needed and adds the bag as a new stock item | [[Scanning and Receiving]] |
 | **Stock check** | finds the bag's stock item so you can record what you counted | [[Check Mode]] |
-| **Part check** | compares the part's parameters and photo with DigiKey and fixes what you tick | [[Check Mode]] |
+| **Part check** | compares the part's parameters and photo with the supplier's and fixes what you tick | [[Check Mode]] |
 
 Stock check and part check need **version 0.5.0** or later.
 
@@ -26,7 +26,7 @@ Stock check and part check need **version 0.5.0** or later.
 ## Start here
 
 1. [[Installation]]
-2. [[DigiKey API Setup]]
+2. [[DigiKey API Setup]] (LCSC needs no setup: [[LCSC]])
 3. [[Scanner Setup]]: set up the scanner, with a guided wizard for the NETUM C750.
 4. [[Starter Categories]]: create a ready-made category tree with its parameter templates in one click.
 5. [[Parameters]]: create the parameter templates DigiKey's values fill, or adjust the starter ones.
@@ -41,7 +41,7 @@ Something wrong? See [[FAQ and Troubleshooting]].
 |---|---|---|---|---|
 | DigiKey | Yes | Yes | Yes | Yes (0.5.0) |
 | Mouser | Planned | Planned | Planned | Planned |
-| LCSC | Planned | Planned | Planned | Planned |
+| LCSC | Yes (0.6.0) | Yes (0.6.0) | Yes (0.6.0) | Yes (0.6.0) |
 
 See [[Roadmap]].
 
@@ -52,5 +52,6 @@ See [[Roadmap]].
 - [[Permissions]]: which InvenTree roles a user needs.
 - [[Starter Categories]]: the starter tree, its rules and every leaf's templates.
 - [[Supported Labels]]: the label formats and fields the plugin reads.
+- [[LCSC]]: LCSC bags, the lookup and its settings.
 - [[Design Decisions]]: the rules the plugin follows, and why.
 - [[Development]]: running the tests, the dev server and the wiki screenshots.
