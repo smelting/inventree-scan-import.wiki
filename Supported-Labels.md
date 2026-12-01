@@ -40,6 +40,9 @@ Prepacked labels carry `J`, `14Z` and `15Z`, and have no `30P`, `K`, `1K` or `10
 - `P` and `1P` are never confused.
 - Uncertain fields are left blank with a warning, never guessed. For example, a `P` that is not in `-ND` form, with no `30P`, is reported as the customer part number, and the DigiKey part number stays blank.
 - Each field is checked against its character rules. A scan whose fields break them is flagged as garbled, and nothing from it is used.
+- DigiKey part numbers may contain `_` (Panjit, for example `3757-P4SMAJ70A_R1_00001CT-ND`). Since a scanner whose Shift is out of sync could also produce `_` from `-`, a `_` that the label's MPN does not explain gives a soft warning; the scan is not marked garbled.
+- Texas Instruments date codes in `YYWW+N` form (for example `2325+5`) are accepted.
+- `9D` and `1T` are optional. A label without a date code or lot is read normally, also when its separators are lost.
 
 ### Scans with their separators lost
 

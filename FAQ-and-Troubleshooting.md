@@ -57,7 +57,16 @@ Check that the app is a **Production** app subscribed to **Product Information v
 DigiKey no longer knows the number on the label and no exact MPN match was found. Type the MPN from the bag.
 
 **"Blocked: the label and DigiKey disagree".**
-The label's MPN or DigiKey part number does not match DigiKey's data. The plugin will not guess which is right. Check the bag and rescan. An override is not available yet.
+The label's MPN or DigiKey part number does not match DigiKey's data. The plugin will not guess which is right, so the card lists each difference and you choose per row.
+
+![A blocked card: the label's DigiKey part number 296-15799-1-ND is Cut Tape, DigiKey lists only 296-15799-2-ND Tape & Reel; two radio choices and a disabled Use these choices button](images/label-digikey-conflict-blocked.png)
+
+- **Other packaging**: the numbers differ only in the packaging code (Cut Tape `-1-ND`, Tape & Reel `-2-ND`, Digi-Reel `-6-ND`) and the MPN is the same. Usually the label's number is right: it is what was bought.
+- **MPN differs**: these may be different components. Read the MPN printed on the bag, pick or type it, and tick "I checked the bag".
+- Press **Use these choices**. The card continues as usual and shows your choices, which are recorded on the stock item. **Choose again** reopens them.
+- **Enter this part manually instead** fills the manual entry with the label's DigiKey part number and keeps its quantity.
+
+![The same card after choosing the label's number: a new part with DigiKey supplier part 296-15799-1-ND Cut Tape and a summary of the choices](images/label-digikey-conflict-resolved.png)
 
 **"Blocked: an InvenTree supplier part disagrees with DigiKey".**
 A DigiKey supplier part in your InvenTree has this part number but a different MPN or manufacturer, or no manufacturer part. Correct that supplier part in InvenTree, then rescan.

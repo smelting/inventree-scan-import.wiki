@@ -19,7 +19,7 @@ These are the rules the plugin follows. They put correct component identity abov
 | When the lookup runs | Automatically after every good scan. A garbled scan is never looked up. |
 | DigiKey does not know the label's part number (for example an old number that DigiKey renamed) | Search by the label's MPN. If there is no MPN or no exact match, ask the user to type the MPN. |
 | An MPN search finds several exact matches | Up to 5: show them and let the user pick. More: "too many matches", and the user narrows by manufacturer name. Nothing is picked automatically. |
-| The label's MPN differs from DigiKey's, or its DigiKey part number is not one of the product's variants | Block, showing both values. |
+| The label's MPN differs from DigiKey's, or its DigiKey part number is not one of the product's variants | Block, showing both values. Each difference is a row; the user picks the label's or DigiKey's value per row (or types the MPN). Nothing is preselected. An MPN difference also needs "I checked the bag". A DigiKey part number that differs only in its packaging code (`-1-ND` Cut Tape, `-2-ND` Tape & Reel, `-6-ND` Digi-Reel; same base, same MPN) is explained as a packaging variant. The server re-checks every choice against a fresh lookup, and the choices are recorded in the stock item metadata and tracking note. |
 | Region, language, currency | US, English, USD. Pricing is out of scope for now. |
 | DigiKey account ID | Not set. Lookups use public pricing. |
 | Credentials | Protected plugin settings in the Admin Center. |
@@ -91,4 +91,3 @@ See [[Check Mode]].
 
 - Checking out stock from a rescan on the scan page is planned for later; stock counts are done in [[Check Mode]]. A part check button on the part page and a bulk part check may reuse the same code.
 - Mouser labels are the rest of milestone 4.
-- An override for a label that disagrees with DigiKey may come later.
