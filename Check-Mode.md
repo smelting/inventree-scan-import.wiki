@@ -51,6 +51,8 @@ Use it to fix parts received before 0.4.1, whose values had doubled units ("33 O
 2. Each DigiKey parameter that fills one of your templates is listed with the part's current value next to DigiKey's.
 3. Tick what you want written and press **Apply ticked changes**.
 
+Below the parameters, **Parameters of <category>** lists the templates of the part's category that still have no value, as on a receive ([[Parameters]]): fill them in, or tick **Leave the rest empty**. **Apply** waits until you do one of the two. In the screenshot, ESR is left empty.
+
 | Row | Meaning | Ticked at first |
 |---|---|---|
 | **missing** | The part has no value; DigiKey has one. | Yes |
@@ -61,7 +63,7 @@ Use it to fix parts received before 0.4.1, whose values had doubled units ("33 O
 
 The result lists every parameter changed, with its old and new value:
 
-![A checked card: Capacitance reformatted, Voltage Rating filled, photo added](images/part-check-applied.png)
+![A checked card: Capacitance reformatted, Voltage Rating filled, ESR left empty, photo added](images/part-check-applied.png)
 
 <details>
 <summary>Photo rules</summary>

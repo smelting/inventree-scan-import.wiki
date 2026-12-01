@@ -4,6 +4,45 @@ A new part gets DigiKey's parameters (resistance, tolerance, package, ...) as In
 
 ![A New part card listing the part parameters DigiKey fills, with the DigiKey parameters not filled below them](images/receive-plan-new-part.png)
 
+## Every parameter of the category is filled or left empty on purpose
+
+From **version 0.13.0**, no parameter of the new part's category is dropped silently. Once you pick the category, the card lists the templates of that category that the supplier did not fill, under **Parameters of <category>**:
+
+![An LCSC MLCC bag in Capacitors/MLCC: LCSC filled 4 of 7 parameters; DigiKey filled Mounting and Temp Coefficient, marked FROM DIGIKEY; Operating Temperature is empty, so Receive waits with "Fill in Operating Temperature, or tick leave the rest empty"](images/category-parameters-asked.png)
+
+| Where a value comes from | On the card |
+|---|---|
+| The supplier (DigiKey, LCSC, Mouser) | Listed under **Part parameters from ...**, not asked again |
+| The category's default value | Filled in, marked **CATEGORY DEFAULT** |
+| DigiKey, for an LCSC or Mouser bag | Filled in, marked **FROM DIGIKEY** (see below) |
+| You | Type it in. A template with choices is a list, a checkbox is Yes/No, a template with units takes a number such as `4.7k` |
+| Nobody | Empty. **Receive** waits until you fill it in or tick **Leave the rest empty** |
+
+Type the missing value, and **Receive** is ready:
+
+![The same card with -55°C ~ 125°C typed into Operating Temperature; Receive is enabled](images/category-parameters-typed.png)
+
+The received card says where each value that did not come from the supplier came from. The stock item's history note names the DigiKey values, and the receipt metadata (`bingoblin.category_parameters`) records the source of every template.
+
+![The received card: Mounting: Surface Mount, MLCC (from DigiKey); Operating Temperature: -55°C ~ 125°C (typed); Temp Coefficient: X7R (from DigiKey)](images/category-parameters-received.png)
+
+The server checks every typed value again. A value the template cannot take (`sixteen` in a template in V) is refused with the reason next to its input, and nothing is written. A template left empty is removed from the part again, as described below, unless **Keep empty category parameters** is on.
+
+<details>
+<summary>DigiKey fills the gaps of an LCSC or Mouser bag</summary>
+
+When an LCSC or Mouser bag leaves a category template empty, BinGoblin asks DigiKey for the same part, if DigiKey API credentials are set. It is careful about identity:
+
+- One search for the exact MPN. Only a product whose MPN is letter for letter the label's counts, and only when its manufacturer is the same InvenTree company.
+- When DigiKey lists the part several times (cut tape, reel), every listing must give the same value, or the template stays empty.
+- Only parameter values are taken. No DigiKey supplier part is created, and nothing about the part's identity comes from DigiKey.
+- DigiKey's parameters find their templates as on a DigiKey bag: same name, or your remembered mappings. In the screenshot, Mounting and Temp Coefficient are filled through the mappings picked earlier on a DigiKey capacitor's card.
+- The search is kept for an hour, so scanning the bag again does not ask twice. At least 100 of DigiKey's daily requests are kept for DigiKey bags.
+
+When DigiKey cannot help (no credentials, no exact match, a low daily quota, an error), the card says why in one line and you fill in the rest yourself. It never blocks the receive.
+
+</details>
+
 ## Set up templates
 
 **The quick way:** [[Starter Categories]] creates a category tree with the templates already on its leaves, named and with units as below. Use the steps here to add or adjust templates by hand.
@@ -47,7 +86,7 @@ Tolerance, Temp Coefficient, Impedance and Forward Voltage stay text on purpose:
 
 **Category parameters include parent categories.** When a part is created, InvenTree adds the templates attached to its category **and to every parent category** (InvenTree's `copy_category_parameters` walks the category's ancestors). So attach Package and Mounting once to a top category such as "Electronics", and Capacitance and Voltage Rating to "Capacitors" if your ceramic, electrolytic and tantalum categories sit under it. A template attached at two levels is added once. Templates marked unique are not copied. BinGoblin does this exactly as InvenTree's part form does, and only while the **Copy Category Parameter Templates** setting (`PART_CATEGORY_PARAMETERS`) is on, the default. A category parameter is filled from DigiKey when one of DigiKey's parameters matches it; otherwise it keeps its default value. It is never added twice.
 
-**Empty category parameters are left out.** A category parameter with no default value that DigiKey has nothing for (an electrolytic's ESR or Ripple Current on a ceramic, when both sit in one category) is removed from the new part again, and the received card lists it under "Left out empty category parameters". A parameter with a value, from DigiKey or from a category default, always stays. To keep the empty ones, as InvenTree's part form does, turn on the plugin setting **Keep empty category parameters** (`KEEP_EMPTY_CATEGORY_PARAMETERS`, off by default).
+**Empty category parameters are left out.** A category parameter with no default value that nobody filled, because you ticked **Leave the rest empty** (an electrolytic's ESR or Ripple Current on a ceramic, when both sit in one category), is removed from the new part again, and the received card lists it under "Left out empty category parameters". A parameter with a value, from DigiKey or from a category default, always stays. To keep the empty ones, as InvenTree's part form does, turn on the plugin setting **Keep empty category parameters** (`KEEP_EMPTY_CATEGORY_PARAMETERS`, off by default).
 
 The received card lists what was left out:
 
