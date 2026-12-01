@@ -17,7 +17,7 @@ The card says what **Receive** will create and what it will reuse, with the part
 ![A New part card: the receive plan with the parameters from DigiKey, the category, the quantity and the product photo](images/receive-plan-new-part.png)
 
 - **Add stock to an existing part** (green): InvenTree already has a part with this manufacturer and MPN.
-- **New part** (blue): Receive creates it. Pick a category; a remembered pick for the same DigiKey category is preselected.
+- **New part** (blue): Receive creates it. Pick a category; a remembered pick for the same DigiKey category is preselected. The card then lists the category's parameters the supplier did not fill: type them in or tick **Leave the rest empty** ([[Parameters]]).
 - **Yellow**: a question. Answer it on the card.
 - **Red**: blocked. Fix the cause and rescan.
 
@@ -29,7 +29,7 @@ When the part already has stock, an **Already in stock** box on the card says wh
 
 Press **Receive**. Nothing is written before that. The card turns green and folds to one line:
 
-![A received card: 4000 pieces into Shelf A, the records created, 6 parameters filled, an empty ESR category parameter left out, and the photo added](images/receive-received-card.png)
+![A received card: 4000 pieces into Shelf A, the records created, 7 parameters filled, the empty ESR category parameter left out, and the photo added](images/receive-received-card.png)
 
 What exactly is written: [[What Gets Created in InvenTree]].
 

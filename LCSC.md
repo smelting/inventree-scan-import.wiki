@@ -25,7 +25,7 @@ LCSC cards use the same card as DigiKey ones; only the wording names LCSC.
 - **Supplier company.** The **LCSC supplier company** setting names it. When it is empty, BinGoblin uses the only supplier whose name contains "lcsc", or creates **LCSC** (`https://www.lcsc.com`) on the first receive and sets the setting.
 - **Supplier part.** SKU = the C-number, with a link to the LCSC product page.
 - **Part, manufacturer and manufacturer part**, from LCSC, as for DigiKey ([[What Gets Created in InvenTree]]).
-- **Parameters.** LCSC's parameters fill the templates of the same name. Map the others on the card; the pick is remembered for LCSC ([[Parameters]]).
+- **Parameters.** LCSC's parameters fill the templates of the same name. Map the others on the card; the pick is remembered for LCSC ([[Parameters]]). LCSC's package (`0402`) fills a Package or Package / Case template. The category's templates LCSC leaves empty are filled from DigiKey when DigiKey has the exact same part, or asked on the card; see [[Parameters#every-parameter-of-the-category-is-filled-or-left-empty-on-purpose]].
 - **Photo.** LCSC's product photo (host `assets.lcsc.com`) becomes the new part's image, when **Add product photos to parts** is on.
 - **Stock item.** Quantity = the label's `qty`. An LCSC label has no lot, so there is no batch. The sales order (`on`), pick batch (`pbn`), bag id (`pdi`) and the label's other fields are kept in the stock item's metadata.
 

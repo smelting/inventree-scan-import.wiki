@@ -11,6 +11,7 @@ These are the rules the plugin follows. They put correct component identity abov
 5. **The user decides** whenever the plugin is not certain, on the card. Nothing is preselected.
 6. **Nothing is written until the user presses Receive.**
 7. **The server trusts nothing from the browser.** It decodes, looks up and matches again on every request.
+8. **No parameter is dropped silently.** Every parameter template of the new part's category is accounted for: filled by the supplier, a category default, DigiKey as a fallback, or the user, or left empty because the user ticked "Leave the rest empty". (0.13.0)
 
 ## DigiKey lookup
 
@@ -72,6 +73,8 @@ When the user picks an existing manufacturer for a DigiKey manufacturer whose na
 | Atomicity | Everything for one bag is written in one transaction, or nothing is. Concurrent receives are serialised so nothing is created twice. |
 | Part image | A new part gets DigiKey's product photo as its image, downloaded after the receive has committed, so the download never holds the lock and a failed receive leaves no file. Only https from DigiKey's photo host, at most about 10 s and 5 MB, decoded and re-encoded so only a clean JPEG or PNG is stored. A photo problem is a notice, never a failed receive. A receive never changes an existing part; [[Check Mode]] can. A setting turns it off. |
 | Part parameters | A new part's DigiKey parameters fill existing templates only (enabled, model type Part or none); templates are never created. Same name (trimmed, any case) fills; any other DigiKey parameter can be mapped on the card to a template or to "skip always", remembered by DigiKey's ParameterId on a committed receive, listed and forgettable. Values with units only when certain (one number, a known unit, every equivalent form agreeing); text templates take DigiKey's text. Category parameters are added as InvenTree does and updated, never duplicated. Each parameter has its own savepoint: a refused value is a notice, any other error undoes the receive. A receive never changes an existing part ([[Check Mode]] can), and parameters never affect matching. See [[Parameters]]. |
+| Every category parameter (0.13.0) | Each template of the picked category has exactly one source: supplier, category default, DigiKey fallback, typed, left empty, or missing. A missing one is an input on the card (a select for choices, Yes/No for a checkbox, a value checked against the template's units, otherwise text), and Receive waits until it is filled or "Leave the rest empty" is ticked. The server re-checks every typed value and refuses with one error per row; nothing is written then. What filled each template is recorded in the receipt metadata. |
+| DigiKey fallback (0.13.0) | Only for an LCSC or Mouser bag, only for templates still empty, and only with DigiKey credentials and at least 100 requests of DigiKey's daily quota left for DigiKey bags. One keyword search for the exact MPN; a product counts only when its MPN is letter for letter the same and its manufacturer is the same InvenTree company. Packaging variants must agree on a value. It fills parameters only: no DigiKey supplier part, name or identity comes from it. The values are labelled "from DigiKey" and the stock note names them; the search is cached for an hour; when it cannot run, the card says why in one line and the receive goes ahead. |
 | Out of scope for now | Pricing and undo. The datasheet is attached to a new part as a link. |
 
 ## Check mode
@@ -83,7 +86,7 @@ See [[Check Mode]].
 | Identity | The same as receiving: the DigiKey supplier part, else MPN + manufacturer. Anything uncertain is refused with a reason, never guessed. A part that does not exist is offered Receive. Picking another part than the label's supplier part names blocks. |
 | Stock item | The one BinGoblin received this exact bag into (receipt metadata). Otherwise the user picks from the part's countable stock items. A receipt of this bag on another part blocks. |
 | Count | Typed by the user; the field starts empty, with a one-click "use label quantity". Written with InvenTree's stocktake, so a "Stock counted" history entry names the plugin and the user. 0 is refused where InvenTree would delete the item. |
-| Parameters | Previewed; nothing is written until Apply. Missing and reformat (same value, other text) are ticked; different values are shown side by side and unticked. A ticked row is written only while its value is still what the user saw. One savepoint per parameter. |
+| Parameters | Previewed; nothing is written until Apply. The category's templates the part has no value for are offered like a receive's, and Apply waits until they are filled or left empty. Missing and reformat (same value, other text) are ticked; different values are shown side by side and unticked. A ticked row is written only while its value is still what the user saw. One savepoint per parameter. |
 | Photo | Add is ticked for a part without an image; replace is unticked. The same download rules as receiving. |
 | Retries | A client id per submission; a retry answers what was written and writes nothing. |
 
