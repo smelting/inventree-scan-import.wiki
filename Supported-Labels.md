@@ -67,9 +67,10 @@ An LCSC bag's QR code is a list of `key:value` pairs, separated by commas and wr
 | `pc` | LCSC part number (`C` + digits). Required. | Supplier part SKU, LCSC lookup |
 | `pm` | Manufacturer part number (MPN) | Identity check: must equal LCSC's MPN |
 | `qty` | Quantity, in pieces | Prefilled receive quantity |
-| `on` | LCSC sales order | Duplicate detection, metadata |
-| `pbn` | Pick batch | Duplicate detection, metadata |
-| `mc`, `cc`, `pdi`, `hp`, `wc` | Meaning not known | Kept verbatim in metadata, not used |
+| `on` | LCSC sales order: `SO` (older labels) or `GB` (newer), then 10 or 11 digits | Duplicate detection (labels without `pdi`), metadata |
+| `pbn` | Pick batch: `PICK` + 10 digits | Duplicate detection (labels without `pdi`), metadata |
+| `pdi` | Bag id, digits, unique per bag; many bags share one `on` and `pbn` | Duplicate detection, metadata |
+| `mc`, `cc`, `hp`, `wc` | Meaning not known. Seen so far: `mc` empty, `cc` `1`, `hp` absent on older labels, else `0`, `11`, `12` or the word `null`, `wc` `ZH` | Kept verbatim in metadata, not used |
 
 An unknown key is kept with a warning. A label without `pc` is not an LCSC label BinGoblin can use.
 
@@ -80,6 +81,10 @@ An unknown key is kept with a warning. A label without `pc` is not an LCSC label
 - A scanner whose Shift is out of step changes the structure characters. Only the unambiguous ones are put back, with a warning: `[` `]` for the braces, `;` for a colon. A key in capitals or a `<` in place of a comma means Shift was held while the scanner typed, which may have changed the values too, so the scan is marked garbled.
 
 See [[LCSC]] for the lookup and what gets received.
+
+### Reel codes and other short barcodes
+
+LCSC reels and some warehouse stickers carry a short 1D barcode such as `X10000001` (`X` + 8 digits) or `AL100001` (`AL` + 6 digits). These are not supplier labels and are never read as a part number. The card says "Not a supplier label" with a button **Type the LCSC part number**, which selects LCSC in the manual entry and puts the cursor there. Any other short code of letters, digits and `-` (a Mouser part number, say) gets the same card, with **Type the part number**. A DigiKey `…-ND` part number is still read as before.
 
 ## Manual entry
 

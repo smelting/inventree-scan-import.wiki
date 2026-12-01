@@ -10,7 +10,7 @@ BinGoblin identifies, checks and receives LCSC bags by their LCSC part number (t
 |---|---|
 | 1. Decode | Reads the QR code `{pc:C17168,pm:0402WGF0000TCE,qty:10000,...}`. See [[Supported Labels]]. |
 | 2. Look up | Asks LCSC for the C-number. LCSC's answer gives the manufacturer, MPN, description, datasheet, category, parameters and photo. |
-| 3. Verify | The label's MPN (`pm`) must be LCSC's MPN, letter for letter. Otherwise the card is blocked. |
+| 3. Verify | The label's MPN (`pm`) must be LCSC's MPN, letter for letter. Otherwise the card waits until you choose which value is right. |
 | 4. Match | The LCSC supplier part with this C-number first, then the manufacturer + MPN, exactly as for DigiKey ([[How Matching Works]]). |
 | 5. Receive | You pick the manufacturer and category when BinGoblin is not certain, then press **Receive**. |
 
@@ -27,7 +27,7 @@ LCSC cards use the same card as DigiKey ones; only the wording names LCSC.
 - **Part, manufacturer and manufacturer part**, from LCSC, as for DigiKey ([[What Gets Created in InvenTree]]).
 - **Parameters.** LCSC's parameters fill the templates of the same name. Map the others on the card; the pick is remembered for LCSC ([[Parameters]]).
 - **Photo.** LCSC's product photo (host `assets.lcsc.com`) becomes the new part's image, when **Add product photos to parts** is on.
-- **Stock item.** Quantity = the label's `qty`. An LCSC label has no lot, so there is no batch. The sales order (`on`), pick batch (`pbn`) and the label's other fields are kept in the stock item's metadata.
+- **Stock item.** Quantity = the label's `qty`. An LCSC label has no lot, so there is no batch. The sales order (`on`), pick batch (`pbn`), bag id (`pdi`) and the label's other fields are kept in the stock item's metadata.
 
 Remembered manufacturers, categories and parameter mappings are kept per supplier, because LCSC's ids are not DigiKey's. The tabs show which supplier each row belongs to.
 
@@ -35,13 +35,15 @@ Remembered manufacturers, categories and parameter mappings are kept per supplie
 
 ## The same bag twice
 
-An LCSC bag is the same bag when the C-number and label quantity are the same, and the sales order and pick batch do not differ (at least one of them must be on both scans). The card then warns that this bag was already received, as for DigiKey.
+Every LCSC bag label carries its own bag id (`pdi`). One order and pick often holds several bags, even of the same part, and each has its own `pdi`. So a bag is the same bag only when its `pdi` is the same; the card then warns that this bag was already received, as for DigiKey.
+
+Older labels have no `pdi`. For those, a bag is the same bag when the C-number and label quantity are the same, and the sales order and pick batch do not differ (at least one of them must be on both scans). Two such bags of the same part and quantity from one pick therefore get the warning; press **Receive again anyway** for the second.
 
 ## When the label and LCSC disagree
 
-![A label whose MPN is 0402WGF1000TCE while LCSC says C17168 is 0402WGF0000TCE: the card is blocked](images/lcsc-identity-conflict.png)
+![A label whose MPN is 0402WGF1000TCE while LCSC says C17168 is 0402WGF0000TCE: the card waits for a choice](images/lcsc-identity-conflict.png)
 
-A label whose MPN is not LCSC's MPN for that C-number is blocked. Nothing can be received from it: the label, the scan or LCSC is wrong, and BinGoblin does not guess which.
+A label whose MPN is not LCSC's MPN for that C-number waits for your choice, as for DigiKey (see "Blocked: the label and DigiKey disagree" in [[FAQ and Troubleshooting]]). BinGoblin does not guess: these may be different components, so read the MPN printed on the bag, choose the label's value, LCSC's or type it, and tick "I checked the bag". The choice is recorded on the stock item (`label and LCSC disagreed, chosen: …`). LCSC part numbers have no packaging codes, so the "other packaging" rule is DigiKey's only.
 
 ## When LCSC does not answer
 
