@@ -343,7 +343,7 @@ A name *in italics (for: ...)* fills the template only for parts the supplier fi
 | Number of Positions | Positions Per Level; Number of Contacts | Number of PINs; Number of Contacts | — |
 | Number of Regulators | — | Number of Outputs | — |
 | Operating Temperature | Operating Temperature - Junction | — | — |
-| Package / Case | — | — | Case Code - in |
+| Package / Case | — | Package | Case Code - in |
 | Power (Watts) | — | Power(Watts) | — |
 | Power - Max | — | Pd - Power Dissipation; *Power(Watts) (for: NTC Thermistors, PTC Thermistors)* | Pd - Power Dissipation |
 | Power - Output | — | Output Power | — |
