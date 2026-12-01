@@ -76,7 +76,8 @@ DigiKey, LCSC and Mouser sometimes name the same parameter or category different
 - **Starter aliases.** A DigiKey, LCSC or Mouser parameter whose name differs from the template's can still fill it. For example, DigiKey's "Breaking Capacity" fills **Breaking Capacity @ Rated Voltage**, and LCSC's "Power(Watts)" fills **Power (Watts)**. The card labels it *matched by starter alias*.
   - Some aliases count only in certain supplier categories. LCSC's "Resistance @ 25℃" fills **Resistance** for an NTC or PTC thermistor, but not for a resettable fuse, where it means something else.
   - This happens only when you already have that template and it is enabled. A receive never creates a template.
-  - A template with DigiKey's exact name, or your pick on the card, always wins. An alias wins over a mapping remembered from earlier.
+  - An alias wins over a template named like the alias and over a mapping remembered from earlier: LCSC's "Package" fills **Package / Case** even where a "Package" template exists. Your pick on the card wins over an alias; only an exact name match among the category's own templates cannot be remapped.
+- **One template per quantity.** Each quantity has one template in the tree; the other names suppliers give it are aliases. "Voltage Rating" is an alias of **Voltage - Rated**, "Pitch - Mating" of **Pitch**, "Power Dissipation (Max)" of **Power - Max**, "Voltage - Supply (Vcc/Vdd)" of **Voltage - Supply**. Every leaf lists only the one template. A category made by an older version that still links "Voltage Rating" keeps it: **Create** counts it as the leaf's Voltage - Rated and adds nothing beside it. To merge old duplicates, see [[Parameters#duplicate-parameters]].
 - **Suggested category.** Sometimes nobody has picked a category for a part's DigiKey, LCSC or Mouser category yet. If exactly one of your starter leaves lists that category, the card preselects it and labels it *suggested by starter categories*.
   - The bag cannot be received until you press **Use it** or pick another category. Your pick is then remembered as usual.
   - This works whether the tree sits at the top level or under a parent category.
@@ -97,7 +98,7 @@ Anyone signed in can look at the tab. See [[Permissions]].
 
 ## The tree
 
-17 families, 74 leaves and 226 parameter templates. Leaves marked \* are optional and start unticked.
+17 families, 74 leaves and 220 parameter templates. Leaves marked \* are optional and start unticked.
 
 | Family | Leaves |
 |---|---|
@@ -170,7 +171,7 @@ The **Supplier categories** column lists where DigiKey, LCSC and Mouser file the
 |---|---|---|
 | Fuses | Current Rating (Amps) (`A`), Voltage Rating - DC (`V`), Voltage Rating - AC (`V`), Response Time, Breaking Capacity @ Rated Voltage + common three | DigiKey: Fuses<br>Mouser: Surface Mount Fuses; Cartridge Fuses |
 | Resettable Fuses (PTC) | Current - Hold (Ih) (Max) (`A`), Current - Trip (It) (`A`), Voltage - Max (`V`), Resistance - Initial (Ri) (Min) (`ohm`) + common three | DigiKey: PTC Resettable Fuses<br>LCSC: PTC Resettable Fuses<br>Mouser: Resettable Fuses - PPTC |
-| Fuse Holders | Fuseholder Type, Fuse Type, Fuse Size, Current Rating (Amps) (`A`), Voltage Rating (`V`), Number of Circuits, Mounting Type | DigiKey: Fuseholders<br>LCSC: Fuseholders<br>Mouser: Fuse Holders |
+| Fuse Holders | Fuseholder Type, Fuse Type, Fuse Size, Current Rating (Amps) (`A`), Voltage - Rated (`V`), Number of Circuits, Mounting Type | DigiKey: Fuseholders<br>LCSC: Fuseholders<br>Mouser: Fuse Holders |
 | Varistors | Varistor Voltage (Typ) (`V`), Voltage Rating - AC (`V`), Voltage Rating - DC (`V`), Energy, Current - Surge (`A`), Capacitance @ Frequency, Voltage - Clamping (Max) @ Ipp + common three | DigiKey: TVS - Varistors, MOVs; Varistors, MOVs<br>LCSC: Varistors, MOVs<br>Mouser: Varistors |
 
 **Diodes**
@@ -188,20 +189,20 @@ The **Supplier categories** column lists where DigiKey, LCSC and Mouser file the
 | Leaf | Templates | Supplier categories |
 |---|---|---|
 | BJT | Transistor Type, Current - Collector (Ic) (Max) (`A`), Voltage - Collector Emitter Breakdown (Max) (`V`), DC Current Gain (hFE) (Min) @ Ic, Vce, Power - Max (`W`), Frequency - Transition (`Hz`) + common three | DigiKey: Single Bipolar Transistors; Transistors - Bipolar (BJT) - Single<br>LCSC: Single Bipolar Transistors<br>Mouser: Bipolar Transistors - BJT |
-| MOSFET | FET Type, Drain to Source Voltage (Vdss) (`V`), Current - Continuous Drain (Id) @ 25°C (`A`), Rds On (Max) @ Id, Vgs, Vgs(th) (Max) @ Id, Gate Charge (Qg) (Max) @ Vgs, Power Dissipation (Max) (`W`) + common three | DigiKey: Single FETs, MOSFETs; Transistors - FETs, MOSFETs - Single<br>LCSC: Single FETs, MOSFETs<br>Mouser: MOSFET |
+| MOSFET | FET Type, Drain to Source Voltage (Vdss) (`V`), Current - Continuous Drain (Id) @ 25°C (`A`), Rds On (Max) @ Id, Vgs, Vgs(th) (Max) @ Id, Gate Charge (Qg) (Max) @ Vgs, Power - Max (`W`) + common three | DigiKey: Single FETs, MOSFETs; Transistors - FETs, MOSFETs - Single<br>LCSC: Single FETs, MOSFETs<br>Mouser: MOSFET |
 | IGBT-Other | IGBT Type, Voltage - Collector Emitter Breakdown (Max) (`V`), Current - Collector (Ic) (Max) (`A`), Vce(on) (Max) @ Vge, Ic, Power - Max (`W`), Voltage - Off State (`V`), Current - On State (It (RMS)) (Max) (`A`), Current - Gate Trigger (Igt) (Max) (`A`) + common three | DigiKey: Single IGBTs; TRIACs; SCRs<br>LCSC: Single IGBTs; TRIACs<br>Mouser: IGBT Transistors |
 
 **ICs**
 
 | Leaf | Templates | Supplier categories |
 |---|---|---|
-| Microcontrollers | Core Processor, Core Size, Speed (`Hz`), Number of I/O, Voltage - Supply (Vcc/Vdd), Program Memory Size, RAM Size, Connectivity + common three | DigiKey: Microcontrollers; Embedded - Microcontrollers<br>LCSC: Microcontrollers<br>Mouser: ARM Microcontrollers - MCU; 8-bit Microcontrollers - MCU |
+| Microcontrollers | Core Processor, Core Size, Speed (`Hz`), Number of I/O, Voltage - Supply, Program Memory Size, RAM Size, Connectivity + common three | DigiKey: Microcontrollers; Embedded - Microcontrollers<br>LCSC: Microcontrollers<br>Mouser: ARM Microcontrollers - MCU; 8-bit Microcontrollers - MCU |
 | Power - LDO | Output Type, Number of Regulators, Voltage - Input (Max) (`V`), Voltage - Output (Min/Fixed) (`V`), Current - Output (`A`), Voltage Dropout (Max) + common three | DigiKey: Voltage Regulators - Linear, Low Drop Out (LDO) Regulators; PMIC - Voltage Regulators - Linear<br>LCSC: Voltage Regulators - Linear, Low Drop Out (LDO) Regulators<br>Mouser: LDO Voltage Regulators |
 | Power - DC-DC | Topology, Output Configuration, Voltage - Input (Min) (`V`), Voltage - Input (Max) (`V`), Voltage - Output (Min/Fixed) (`V`), Current - Output (`A`), Frequency - Switching (`Hz`) + common three | DigiKey: Voltage Regulators - DC DC Switching Regulators; PMIC - Voltage Regulators - DC DC Switching Regulators<br>LCSC: Voltage Regulators - DC DC Switching Regulators<br>Mouser: Switching Voltage Regulators |
 | Power - Battery | Battery Chemistry, Function, Charge Current - Max (`A`), Voltage - Supply, Interface + common three | DigiKey: Battery Chargers<br>LCSC: Battery Management<br>Mouser: Battery Management |
 | Power - Gate Drivers | Driven Configuration, Channel Type, Number of Drivers, Gate Type, Voltage - Supply, Current - Peak Output (Source, Sink) + common three | DigiKey: Gate Drivers<br>LCSC: Gate Drivers<br>Mouser: Gate Drivers |
 | Motor Drivers | Motor Type - Stepper, Motor Type - AC, DC, Function, Output Configuration, Voltage - Supply, Current - Output (`A`), Interface + common three | DigiKey: Motor Drivers, Controllers<br>LCSC: Motor Drivers, Controllers<br>Mouser: Motor / Motion / Ignition Controllers & Drivers |
-| Amplifiers | Amplifier Type, Number of Circuits, Gain Bandwidth Product (`Hz`), Slew Rate, Voltage - Supply, Single/Dual (±), Current - Input Bias + common three | DigiKey: Instrumentation, Op Amps, Buffer Amps; Linear - Amplifiers - Instrumentation, OP Amps, Buffer Amps<br>LCSC: Instrumentation, Op Amps, Buffer Amps<br>Mouser: Operational Amplifiers - Op Amps |
+| Amplifiers | Amplifier Type, Number of Circuits, Gain Bandwidth Product (`Hz`), Slew Rate, Voltage - Supply, Current - Input Bias + common three | DigiKey: Instrumentation, Op Amps, Buffer Amps; Linear - Amplifiers - Instrumentation, OP Amps, Buffer Amps<br>LCSC: Instrumentation, Op Amps, Buffer Amps<br>Mouser: Operational Amplifiers - Op Amps |
 | Interface | Type, Protocol, Number of Drivers/Receivers, Data Rate, Voltage - Supply + common three | DigiKey: Drivers, Receivers, Transceivers; Controllers<br>LCSC: Controllers<br>Mouser: RS-485 Interface IC; CAN Interface IC; USB Interface IC |
 | Logic | Logic Type, Number of Circuits, Number of Inputs, Voltage - Supply, Logic Level - Low, Logic Level - High + common three | DigiKey: Gates and Inverters; Buffers, Drivers, Receivers, Transceivers; Flip Flops; Latches; Shift Registers; Signal Switches, Multiplexers, Decoders<br>LCSC: Gates and Inverters; Buffers, Drivers, Receivers, Transceivers; Flip Flops; Latches; Shift Registers; Signal Switches, Multiplexers, Decoders<br>Mouser: Logic Gates |
 | Memory | Memory Type, Memory Format, Technology, Memory Size, Memory Interface, Clock Frequency (`Hz`) + common three | DigiKey: Memory<br>LCSC: Memory<br>Mouser: NOR Flash; EEPROM |
@@ -216,10 +217,10 @@ The **Supplier categories** column lists where DigiKey, LCSC and Mouser file the
 
 | Leaf | Templates | Supplier categories |
 |---|---|---|
-| Headers-Sockets | Number of Positions, Pitch - Mating, Number of Rows, Gender, Contact Finish, Current Rating (Amps) (`A`), Mounting Type | DigiKey: Rectangular Connectors - Headers, Male Pins; Rectangular Connectors - Headers, Receptacles, Female Sockets; Headers, Male Pins; Headers, Receptacles, Female Sockets<br>LCSC: Headers, Male Pins<br>Mouser: Headers & Wire Housings |
-| Wire-to-Board | Connector Type, Number of Positions, Pitch - Mating, Current Rating (Amps) (`A`), Contact Type, Mounting Type | DigiKey: Rectangular Connectors - Housings; Rectangular Connectors - Contacts; Housings; Contacts |
+| Headers-Sockets | Number of Positions, Pitch, Number of Rows, Gender, Contact Finish, Current Rating (Amps) (`A`), Mounting Type | DigiKey: Rectangular Connectors - Headers, Male Pins; Rectangular Connectors - Headers, Receptacles, Female Sockets; Headers, Male Pins; Headers, Receptacles, Female Sockets<br>LCSC: Headers, Male Pins<br>Mouser: Headers & Wire Housings |
+| Wire-to-Board | Connector Type, Number of Positions, Pitch, Current Rating (Amps) (`A`), Contact Type, Mounting Type | DigiKey: Rectangular Connectors - Housings; Rectangular Connectors - Contacts; Housings; Contacts |
 | USB | Connector Type, Specifications, Gender, Number of Positions, Current Rating (Amps) (`A`), Mounting Type | DigiKey: USB, DVI, HDMI Connectors; USB, DVI, HDMI Connector Assemblies<br>LCSC: USB, DVI, HDMI Connector Assemblies<br>Mouser: USB Connectors |
-| Terminal Blocks | Number of Positions, Pitch, Wire Gauge, Current Rating (Amps) (`A`), Voltage Rating (`V`), Mounting Type | DigiKey: Terminal Blocks - Wire to Board; Wire to Board<br>LCSC: Wire to Board<br>Mouser: Fixed Terminal Blocks; Pluggable Terminal Blocks |
+| Terminal Blocks | Number of Positions, Pitch, Wire Gauge, Current Rating (Amps) (`A`), Voltage - Rated (`V`), Mounting Type | DigiKey: Terminal Blocks - Wire to Board; Wire to Board<br>LCSC: Wire to Board<br>Mouser: Fixed Terminal Blocks; Pluggable Terminal Blocks |
 | FFC-FPC | Number of Positions, Pitch, Contact Type, Locking Feature, Current Rating (Amps) (`A`), Mounting Type | DigiKey: FFC, FPC (Flat Flexible) Connectors; FFC, FPC (Flat Flexible) Connector Assemblies<br>LCSC: FFC, FPC (Flat Flexible) Connector Assemblies<br>Mouser: FFC & FPC Connectors |
 | Board-to-Board | Connector Type, Number of Positions, Pitch, Number of Rows, Mated Stacking Heights, Contact Finish, Current Rating (Amps) (`A`), Mounting Type | DigiKey: Rectangular Connectors - Arrays, Edge Type, Mezzanine (Board to Board)<br>LCSC: Arrays, Edge Type, Mezzanine (Board to Board)<br>Mouser: Board to Board & Mezzanine Connectors |
 | Power-Barrel | Connector Type, Industry Recognized Mating Diameter, Current Rating (Amps) (`A`), Voltage - Rated (`V`), Internal Switch(s), Mounting Type | DigiKey: Barrel - Power Connectors; Power Connectors - Barrel Connectors<br>LCSC: Power Connectors<br>Mouser: DC Power Connectors |
@@ -258,7 +259,7 @@ The **Supplier categories** column lists where DigiKey, LCSC and Mouser file the
 |---|---|---|
 | Dev Boards | Main Purpose, Core Processor, Utilized IC / Part, Platform, Interface | DigiKey: Evaluation Boards - Embedded - MCU, DSP<br>Mouser: Development Boards & Kits - ARM |
 | Wireless | Protocol, Frequency (`Hz`), Antenna Type, Interface | DigiKey: RF Transceiver Modules and Modems<br>LCSC: RF Transceiver Modules and Modems<br>Mouser: WiFi Modules - 802.11; Bluetooth Modules - 802.15.1 |
-| Power | Voltage - Input (Min) (`V`), Voltage - Input (Max) (`V`), Voltage - Output (`V`), Current - Output (`A`), Power (Watts) (`W`) | DigiKey: DC DC Converters<br>Mouser: Isolated DC/DC Converters; Non-Isolated DC/DC Converters |
+| Power | Voltage - Input (Min) (`V`), Voltage - Input (Max) (`V`), Voltage - Output (Min/Fixed) (`V`), Current - Output (`A`), Power (Watts) (`W`) | DigiKey: DC DC Converters<br>Mouser: Isolated DC/DC Converters; Non-Isolated DC/DC Converters |
 | Sensor-Breakout | Sensor Type, Utilized IC / Part, Sensing Range, Interface, Voltage - Supply, Platform | DigiKey: Evaluation Boards - Sensors |
 
 **Hardware**
@@ -275,7 +276,7 @@ The **Supplier categories** column lists where DigiKey, LCSC and Mouser file the
 | Leaf | Templates | Supplier categories |
 |---|---|---|
 | Hook-up Wire | Wire Gauge, Number of Conductors, Color, Voltage - Rated (`V`), Length | DigiKey: Single Conductor Cables (Hook-Up Wire)<br>Mouser: Hook-up Wire |
-| Multi-conductor | Number of Conductors, Wire Gauge, Conductor Strand, Jacket (Insulation) Material, Color, Voltage Rating (`V`), Length | DigiKey: Multiple Conductor Cables<br>Mouser: Multi-Conductor Cables |
+| Multi-conductor | Number of Conductors, Wire Gauge, Conductor Strand, Jacket (Insulation) Material, Color, Voltage - Rated (`V`), Length | DigiKey: Multiple Conductor Cables<br>Mouser: Multi-Conductor Cables |
 | Assemblies | 1st Connector, 2nd Connector, Length, Wire Gauge, Color | — |
 | Heat Shrink-Sleeving | Inner Diameter - Supplied, Inner Diameter - Recovered, Shrinkage Ratio, Material, Color, Length | DigiKey: Heat Shrink Tubing<br>Mouser: Heat Shrink Tubing and Sleeves |
 
@@ -303,6 +304,7 @@ A name *in italics (for: ...)* fills the template only for parts the supplier fi
 | Battery Chemistry | — | Type of Battery | — |
 | Breaking Capacity @ Rated Voltage | Breaking Capacity | — | — |
 | Color | Jacket Color | Illumination Color | Illumination Color |
+| Composition | — | *Type (for: Chip Resistor - Surface Mount, Through Hole Resistors)* | — |
 | Contact Finish | Contact Finish - Mating | Contact Plating | — |
 | Contact Rating (Current) | — | Switching Current(Max) | — |
 | Contact Type | Connector/Contact Type | — | — |
@@ -344,8 +346,9 @@ A name *in italics (for: ...)* fills the template only for parts the supplier fi
 | Number of Regulators | — | Number of Outputs | — |
 | Operating Temperature | Operating Temperature - Junction | — | — |
 | Package / Case | — | Package | Case Code - in |
+| Pitch | Pitch - Mating | — | — |
 | Power (Watts) | — | Power(Watts) | — |
-| Power - Max | — | Pd - Power Dissipation; *Power(Watts) (for: NTC Thermistors, PTC Thermistors)* | Pd - Power Dissipation |
+| Power - Max | Power Dissipation (Max) | Pd - Power Dissipation; *Power(Watts) (for: NTC Thermistors, PTC Thermistors)* | Pd - Power Dissipation |
 | Power - Output | — | Output Power | — |
 | Power - Rated | — | *Rated Power (for: Speakers)* | — |
 | Program Memory Size | — | Program Storage Size | — |
@@ -370,13 +373,11 @@ A name *in italics (for: ...)* fills the template only for parts the supplier fi
 | Voltage - Forward (Vf) (Typ) | — | Voltage - Forward(Vf) | Vf - Forward Voltage |
 | Voltage - Isolation | — | Isolation Voltage(Vrms) | — |
 | Voltage - Off State | — | Peak off - state voltage(Vdrm) | — |
-| Voltage - Output | Voltage - Output 1 | — | — |
-| Voltage - Output (Min/Fixed) | — | Output Voltage | Output Voltage |
-| Voltage - Rated | — | *Voltage Rating (Max) (for: Power Connectors)* | — |
+| Voltage - Output (Min/Fixed) | Voltage - Output; Voltage - Output 1 | Output Voltage | Output Voltage |
+| Voltage - Rated | Voltage | Voltage Rating; Voltage Rating (Max) | — |
 | Voltage - Reverse Standoff (Typ) | — | Reverse Stand-Off Voltage (Vrwm) | Vrwm - Reverse Standoff Voltage |
-| Voltage - Supply | Voltage - Supply (Max) | — | Supply Voltage - Max |
+| Voltage - Supply | Voltage - Supply (Vcc/Vdd); Voltage - Supply, Single/Dual (±); Voltage - Supply (Max) | — | Supply Voltage - Max |
 | Voltage - Zener (Nom) (Vz) | — | Zener Voltage(Nom) | Vz - Zener Voltage |
-| Voltage Rating | Voltage | Voltage Rating (Max) | — |
 | Voltage Rating - AC | Maximum AC Volts | Maximum AC Volts | Voltage Rating AC |
 | Voltage Rating - DC | Maximum DC Volts | Maximum DC Volts | Voltage Rating DC |
 | Wavelength - Dominant | — | Wavelength | Wavelength/Color Temperature |

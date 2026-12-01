@@ -94,17 +94,48 @@ The received card lists what was left out:
 
 </details>
 
-## How a DigiKey parameter finds its template
+## How a supplier parameter finds its template
+
+**One template per quantity.** Each quantity (package, rated voltage, ...) fills one template, never two. The category's own templates come first.
+
+![The reported LCSC MLCC card: LCSC's Package and Voltage Rating fill the category's Package / Case and Voltage - Rated; DigiKey fills only the two left](images/one-template-per-quantity-card.png)
+
+| Order | Rule | Example |
+|---|---|---|
+| 1 | **Alias or merged name**, in the category | LCSC "Package" fills "Package / Case", even where a "Package" template exists |
+| 2 | **Same name**, in the category | "Capacitance" fills "Capacitance" |
+| 3 | **Same quantity**: the category's only template of it | DigiKey "Voltage - Rated" fills a category's "Voltage Rating" |
+| 4 | **Remembered** pick, in the category | |
+| 5 | Only if nothing in the category matched: alias, same name, remembered, **outside the category** | the card says "outside the category" |
+
+- **Before a category is picked** the matches are **provisional**; they are matched again once you pick one.
+- **Your pick on the card** wins over an alias. Only a same-name template of the category cannot be remapped.
+- **No template is filled twice.** The supplier's own value wins over the DigiKey fallback, which then fills only what is still empty.
+- **Part check** follows the same rules. A value for a quantity the part already holds in another template is offered but not ticked.
+
+### Mapped on the card, remembered
 
 ![The Parameter mapping tab: each remembered DigiKey parameter, the template it fills, who picked it and when, with Forget](images/tab-parameter-mapping.png)
 
-1. **Same name.** A template whose name equals DigiKey's parameter name (trimmed, ignoring case) is filled. DigiKey's "Resistance" and "Tolerance" fill templates of those names. A name match always wins and cannot be remapped.
-2. **Mapped on the card.** Any other DigiKey parameter is listed under **N DigiKey parameters not filled** on the new part's card, collapsed below the parameters that will be filled. Each has a picker: **Map to** a template, or **Skip always**. For example, map DigiKey's "Package / Case" to Package and "Power (Watts)" to Power. The card updates at once to show the value as InvenTree will show it ("1500p F").
-3. **Remembered.** The pick is remembered when you press **Receive** and the part is created, keyed by DigiKey's parameter ID, so it applies to every later new part with that DigiKey parameter. A pick on a card you never receive is not remembered.
+A parameter that matched nothing is listed under **N parameters not filled** with a picker: **Map to** a template, or **Skip always**. The pick is remembered when you press **Receive**, keyed by the supplier's parameter ID. **Settings > Parameter mapping** lists the picks; **Forget** removes one.
 
-The **Settings > Parameter mapping** tab lists every remembered mapping with who picked it and when, and **Forget** removes one. A mapping whose template was deleted, disabled or set to another model type is dropped the next time it would be used.
+## Duplicate parameters
 
-If two DigiKey parameters land on the same template, the first with a usable value fills it and the other says so.
+Templates made before 0.15.0 may hold one quantity twice, such as LCSC's "Package" beside "Package / Case". **Settings > Duplicate parameters** lists each duplicate with its canonical template and how many parts use it.
+
+![Settings > Duplicate parameters: the list, and the merge preview of Package into Package / Case with nothing ticked](images/duplicate-parameters-merge-preview.png)
+
+| Row | Merge does | Tickable |
+|---|---|---|
+| **move** | moves the value into the canonical template | yes |
+| **same value** | removes the duplicate's value | yes |
+| **empty** | removes the empty value | yes |
+| **conflict** | nothing: the part keeps both | no |
+| **cannot be stored** | nothing | no |
+
+- Nothing is ticked at first. Merging needs `part.change`; moving category links needs `part_category.change`.
+- The merge **never deletes** the template. It is recorded (who, when, counts), and later scans fill the canonical template for that name. **Forget** drops the record.
+- **Delete template** appears only when nothing uses the duplicate, only for staff, and only after you type its exact name.
 
 ## Which values are stored
 
