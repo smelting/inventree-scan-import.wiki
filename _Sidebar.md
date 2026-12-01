@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[DigiKey API Setup]]
 - [[Scanner Setup]]
+- [[Starter Categories]]
 - [[Parameters]]
 - [[Scanning and Receiving]]
 - [[Check Mode]] (stock check, part check)

@@ -28,9 +28,10 @@ Stock check and part check need **version 0.5.0** or later.
 1. [[Installation]]
 2. [[DigiKey API Setup]]
 3. [[Scanner Setup]]: set up the scanner, with a guided wizard for the NETUM C750.
-4. [[Parameters]]: create the parameter templates DigiKey's values fill.
-5. [[Scanning and Receiving]]
-6. [[Check Mode]]
+4. [[Starter Categories]]: create a ready-made category tree with its parameter templates in one click.
+5. [[Parameters]]: create the parameter templates DigiKey's values fill, or adjust the starter ones.
+6. [[Scanning and Receiving]]
+7. [[Check Mode]]
 
 Something wrong? See [[FAQ and Troubleshooting]].
 
@@ -49,6 +50,7 @@ See [[Roadmap]].
 - [[How Matching Works]]: how a scan is tied to a manufacturer, part and supplier part.
 - [[What Gets Created in InvenTree]]: every record and field the plugin writes.
 - [[Permissions]]: which InvenTree roles a user needs.
+- [[Starter Categories]]: the starter tree, its rules and every leaf's templates.
 - [[Supported Labels]]: the label formats and fields the plugin reads.
 - [[Design Decisions]]: the rules the plugin follows, and why.
 - [[Development]]: running the tests, the dev server and the wiki screenshots.

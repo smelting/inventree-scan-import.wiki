@@ -32,6 +32,10 @@ A typical setup: give the people who receive parts `stock.add` and `part.add`, a
 
 Without it, the card still shows the plan, lists the missing permission and refuses Apply. See [[Check Mode]].
 
+## Roles needed for starter categories
+
+Creating the [[Starter Categories]] tree needs a superuser, or **both** a **staff** account (InvenTree lets only staff create parameter templates) and the **`part_category.add`** role (categories and category parameters). Anyone signed in can see the tab and what a Create would do.
+
 ## Remembered choices
 
 Any signed-in user can see the **Remembered manufacturers**, **Remembered categories** and **Parameter mapping** tabs, and can forget an entry there. The plugin does not restrict this to a role.

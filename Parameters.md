@@ -1,10 +1,12 @@
 # Parameters
 
-A new part gets DigiKey's parameters (resistance, tolerance, package, ...) as InvenTree part parameters, so you can sort and filter parts by value. BinGoblin only **fills templates you made**; it never creates a template. An existing part's parameters are never touched: only a receive that creates the part writes them.
+A new part gets DigiKey's parameters (resistance, tolerance, package, ...) as InvenTree part parameters, so you can sort and filter parts by value. A receive only **fills templates that exist**; it never creates one. An existing part's parameters are never touched: only a receive that creates the part writes them.
 
 ![A New part card listing the part parameters DigiKey fills, with the DigiKey parameters not filled below them](images/receive-plan-new-part.png)
 
 ## Set up templates
+
+**The quick way:** [[Starter Categories]] creates a category tree with the templates already on its leaves, named and with units as below. Use the steps here to add or adjust templates by hand.
 
 1. Open **Admin Center > Parameters** and add a template per value you want.
 2. Set **Model Type** to **Part**, or leave it empty (a template with no model type applies to every model). Templates for other models, and disabled templates, are never used.
