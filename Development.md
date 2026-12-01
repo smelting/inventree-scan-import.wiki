@@ -69,7 +69,7 @@ Options:
 
 ## Browser tests
 
-Playwright tests in `e2e/` type scans into the real Scan & Receive page of the throwaway InvenTree and check what the page sends and shows. Keystrokes go through the Chrome DevTools Protocol (`Input.dispatchKeyEvent`), so they are trusted events at scanner speed (about one key per millisecond), and Chrome inserts the text natively. They live outside the plugin package, so `scripts/run_tests.sh` does not run them.
+Playwright tests in `e2e/` type scans into the real BinGoblin page of the throwaway InvenTree and check what the page sends and shows. Keystrokes go through the Chrome DevTools Protocol (`Input.dispatchKeyEvent`), so they are trusted events at scanner speed (about one key per millisecond), and Chrome inserts the text natively. They live outside the plugin package, so `scripts/run_tests.sh` does not run them.
 
 ```bash
 scripts/run_browser_tests.sh                                  # start InvenTree if needed, run e2e/ headless, stop it
@@ -134,7 +134,7 @@ The backend is split so that most logic runs without Django.
 | `bingoblin/receiving/` | Identification without Django (`identify_label.py`, `inventree_matching.py`, `manufacturer_similarity.py`), the response JSON, the InvenTree database adapter and remembered manufacturers (`django_catalog.py`), remembered categories, the receive plan (`receive_plan.py`) and the writer (`receive_writer.py`) |
 | `bingoblin/api/` | REST views: scan, identify, receive, pickers and remembered choices |
 | `bingoblin/static/` | The built frontend bundle |
-| `frontend/src/` | The Scan & Receive page (`ReceivePage.tsx`), scan and receive queues, outcome presentation, the receive panel, the remembered-choice tabs, keyboard-wedge capture and scanner-burst diversion, the Scanner setup tab, scanner profiles as data (`scannerSetupProfiles.ts`), test-scan diagnosis, and a Code 128 encoder |
+| `frontend/src/` | The BinGoblin page (`ReceivePage.tsx`) with its Scan and Settings tabs (`pageTabs.ts`), scan and receive queues, outcome presentation, the receive panel, the remembered-choice tabs, keyboard-wedge capture and scanner-burst diversion, the Scanner setup settings tab, scanner profiles as data (`scannerSetupProfiles.ts`), test-scan diagnosis, and a Code 128 encoder |
 | `e2e/` | Playwright browser tests, keystroke recordings, CDP keystroke replay, the fake DigiKey API |
 | `scripts/` | Environment setup, test runners, dev server |
 

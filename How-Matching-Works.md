@@ -49,7 +49,7 @@ Names are case-folded, punctuation is removed, and legal-form words (Inc, Ltd, G
 - An exact name match always wins over a remembered choice.
 - While a choice is remembered, a different pick is rejected. Forget it first to change it.
 - If the remembered company was deleted, or is no longer a manufacturer, the choice is dropped at the next scan, a notice says so, and you are asked again.
-- The list is on the **Remembered manufacturers** tab, where each entry can be forgotten.
+- The list is under **Settings > Remembered manufacturers**, where each entry can be forgotten.
 
 ## 4. Match the part
 
@@ -82,8 +82,8 @@ You pick the InvenTree category for a new part. Structural categories cannot be 
 - The pick is remembered under **DigiKey's category ID** (the deepest category DigiKey reports) when the receive succeeds.
 - Next time a part from that DigiKey category is new, the pick is preselected and labelled **your earlier choice**. You can change it, and the new pick replaces the old one.
 - A remembered category that was deleted or became structural is dropped, and you are asked again.
-- The list is on the **Remembered categories** tab.
+- The list is under **Settings > Remembered categories**.
 
 ## Where remembered choices are stored
 
-Both lists live in the plugin's own configuration row in InvenTree (plugin metadata). They survive restarts and plugin reloads. They are removed with the plugin's configuration. InvenTree's admin pages hide plugin metadata, so the two tabs are the way to see them.
+Both lists live in the plugin's own configuration row in InvenTree (plugin metadata). They survive restarts and plugin reloads. They are removed with the plugin's configuration. InvenTree's admin pages hide plugin metadata, so those two settings tabs are the way to see them.

@@ -29,7 +29,7 @@ LCSC cards use the same card as DigiKey ones; only the wording names LCSC.
 - **Photo.** LCSC's product photo (host `assets.lcsc.com`) becomes the new part's image, when **Add product photos to parts** is on.
 - **Stock item.** Quantity = the label's `qty`. An LCSC label has no lot, so there is no batch. The sales order (`on`), pick batch (`pbn`), bag id (`pdi`) and the label's other fields are kept in the stock item's metadata.
 
-Remembered manufacturers, categories and parameter mappings are kept per supplier, because LCSC's ids are not DigiKey's. The tabs show which supplier each row belongs to.
+Remembered manufacturers, categories and parameter mappings are kept per supplier, because LCSC's ids are not DigiKey's. The Settings tabs show which supplier each row belongs to.
 
 ![The Remembered categories tab: DigiKey's "Capacitors" and LCSC's "Chip Resistor - Surface Mount", each with its supplier id](images/tab-remembered-categories.png)
 

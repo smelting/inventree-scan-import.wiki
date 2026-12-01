@@ -30,9 +30,9 @@ If your scanner can replace a character with another, set it to replace GS (ASCI
 
 ## NETUM C750: guided setup
 
-Open **Scan & Receive > Scanner setup**. The wizard shows exactly one setup code on screen at a time, because the C750 reads whichever code is closest to its aim.
+Open **BinGoblin > Settings > Scanner setup**. The wizard shows exactly one setup code on screen at a time, because the C750 reads whichever code is closest to its aim.
 
-![The Scanner setup tab: Check my scanner and Configure step by step](images/tab-scanner-setup.png)
+![The Scanner setup settings tab: Check my scanner and Configure step by step](images/tab-scanner-setup.png)
 
 - **Check my scanner** reads the keyboard speed and the replacement rule from the scanner, then judges a test scan. It changes nothing. When everything passes, the page says **Scanner is configured**.
 - **Configure step by step** runs each step in two phases:
@@ -41,7 +41,7 @@ Open **Scan & Receive > Scanner setup**. The wizard shows exactly one setup code
 
 ![Step 1 of Configure step by step: the set code for the factory keyboard speed, and I scanned it (it beeped)](images/tab-scanner-setup-step.png)
 
-The stepper above the wizard marks the passed steps, and you can jump back to any step. Every keystroke on this tab goes to the wizard, even when focus has drifted elsewhere on the page. Nothing typed on this tab reaches the Receive queue.
+The stepper above the wizard marks the passed steps, and you can jump back to any step. Every keystroke on this tab goes to the wizard, even when focus has drifted elsewhere on the page. Nothing typed on this tab reaches the scan queue.
 
 <details>
 <summary>The steps, their codes and expected replies</summary>

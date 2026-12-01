@@ -10,7 +10,7 @@ Characters were dropped or changed between the scanner and the browser. Rescan t
 - Set the scanner to its **fastest keyboard speed**.
 - Make sure the scanner never types **Alt codes**. On Windows an Alt+Numpad code can leave Shift or Alt stuck.
 - Check that the scanner's **keyboard layout** matches the computer's.
-- On a NETUM C750, run **Check my scanner** on the Scanner setup tab.
+- On a NETUM C750, run **Check my scanner** under **Settings > Scanner setup**.
 
 <details>
 <summary>How a garbled scan is recognised</summary>
@@ -119,5 +119,5 @@ InvenTree deletes that stock item when it runs out. Remove it in InvenTree inste
 **The page says "Failed to load module … ReceivePage.js".**
 Run `invoke static`. See [[Installation]].
 
-**There is no Scan & Receive item in the navigation bar.**
+**There is no BinGoblin item in the navigation bar.**
 Enable URL integration and interface integration in **Admin Center > Plugin settings**, and activate the plugin.

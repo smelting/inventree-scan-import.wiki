@@ -2,11 +2,11 @@
 
 Scan the bags from your component orders with a USB barcode scanner. BinGoblin looks each one up at DigiKey or LCSC, matches it to your InvenTree parts and receives it into stock. There is no purchase order and no typing.
 
-![The Scan & Receive page after scanning a DigiKey bag: the card shows what Receive will create, the part parameters from DigiKey, the category and the quantity](images/hero-scan-page-with-receive-plan.png)
+![The BinGoblin page (Scan tab) after scanning a DigiKey bag: the card shows what Receive will create, the part parameters from DigiKey, the category and the quantity](images/hero-scan-page-with-receive-plan.png)
 
 ## Three modes, one scan page
 
-A toggle at the top of **Scan & Receive** picks what a scan does.
+A toggle at the top of the **Scan** tab in **BinGoblin** picks what a scan does.
 
 | Mode | A scan... | Read more |
 |---|---|---|

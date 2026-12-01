@@ -2,7 +2,7 @@
 
 *Version 0.5.0 and later.*
 
-Check mode uses the scan page for bags you already have in InvenTree. Switch the toggle at the top of the **Receive** tab, then scan.
+Check mode uses the scan page for bags you already have in InvenTree. Switch the toggle at the top of the **Scan** tab, then scan.
 
 ![The scan page with the Receive, Stock check and Part check toggle](images/scan-page-receive-mode.png)
 

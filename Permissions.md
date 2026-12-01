@@ -38,7 +38,7 @@ Creating the [[Starter Categories]] tree needs a superuser, or **both** a **staf
 
 ## Remembered choices
 
-Any signed-in user can see the **Remembered manufacturers**, **Remembered categories** and **Parameter mapping** tabs, and can forget an entry there. The plugin does not restrict this to a role.
+Any signed-in user can see the **Remembered manufacturers**, **Remembered categories** and **Parameter mapping** tabs under **Settings**, and can forget an entry there. The plugin does not restrict this to a role.
 
 ## Pickers
 

@@ -4,7 +4,7 @@
 
 No part categories yet? One click creates a ready-made electronics category tree, with parameter templates on every leaf, named after DigiKey's own parameter names. Received parts then land in the right category with their parameters filled.
 
-Open **Scan & Receive > Starter categories**.
+Open **BinGoblin > Settings > Starter categories**.
 
 ![The Starter categories tab: families as cards with their leaves ticked, Resistors / SMD expanded to its templates with units and status badges, and a hand-made Capacitors flagged "exists but is not structural"](images/starter-categories-tab.png)
 

@@ -1,8 +1,8 @@
 # Scanning and Receiving
 
-Open **Scan & Receive** in the top navigation bar. Pick a stock location, keep the toggle on **Receive**, and scan a bag. The scanner types into the scan box.
+Open **BinGoblin** in the top navigation bar. It opens on the **Scan** tab. Pick a stock location, keep the toggle on **Receive**, and scan a bag. The scanner types into the scan box.
 
-![The Receive tab: the mode toggle, the stock location and the scan box](images/scan-page-receive-mode.png)
+![The Scan tab: the mode toggle, the stock location and the scan box](images/scan-page-receive-mode.png)
 
 ## 1. Scan
 
@@ -141,12 +141,12 @@ Adjusting or checking out stock directly from a rescan on this page is planned. 
 
 </details>
 
-## The remembered tabs
+## The remembered lists under Settings
 
 ![The Remembered categories tab: the InvenTree category picked for each DigiKey category, with Forget](images/tab-remembered-categories.png)
 
-- **Remembered manufacturers** lists each remembered manufacturer pick, with **Forget**.
-- **Remembered categories** lists the category picked for each DigiKey category, with **Forget**.
-- **Parameter mapping** lists the template (or "skipped always") picked for each DigiKey parameter, with **Forget**.
+- **Settings > Remembered manufacturers** lists each remembered manufacturer pick, with **Forget**.
+- **Settings > Remembered categories** lists the category picked for each DigiKey category, with **Forget**.
+- **Settings > Parameter mapping** lists the template (or "skipped always") picked for each DigiKey parameter, with **Forget**.
 
 After forgetting, you are asked again on the next scan. See [[How Matching Works]].

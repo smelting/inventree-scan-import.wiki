@@ -67,7 +67,7 @@ Then restart the InvenTree server and worker.
    ```
 
    Restarting the server and worker containers does the same while **Check Plugins on Startup** is enabled.
-4. Reload the web page. **Scan & Receive** appears in the top navigation bar. The page lives at `/web/plugin/bingoblin/receive`.
+4. Reload the web page. **BinGoblin** appears in the top navigation bar. The page lives at `/web/plugin/bingoblin/receive`.
 
 Next: [[DigiKey API Setup]].
 
@@ -88,6 +88,6 @@ Reinstall with the same URL (or a newer tag), then run `invoke static` and resta
 | Symptom | Cause and fix |
 |---|---|
 | "Failed to load module: .../static/plugins/bingoblin/ReceivePage.js" | Static files were not collected. Run `invoke static`. |
-| No **Scan & Receive** item in the navigation bar | URL or interface integration is off, or the plugin is not active. |
+| No **BinGoblin** item in the navigation bar | URL or interface integration is off, or the plugin is not active. |
 | "plugin installation is disabled" | `INVENTREE_PLUGIN_NOINSTALL` is set, or plugins are not enabled. Use `plugins.txt`. |
 | The plugin disappears after a container restart | **Check Plugins on Startup** is off, so `plugins.txt` was not reinstalled. |

@@ -63,7 +63,7 @@ The received card lists what was left out:
 2. **Mapped on the card.** Any other DigiKey parameter is listed under **N DigiKey parameters not filled** on the new part's card, collapsed below the parameters that will be filled. Each has a picker: **Map to** a template, or **Skip always**. For example, map DigiKey's "Package / Case" to Package and "Power (Watts)" to Power. The card updates at once to show the value as InvenTree will show it ("1500p F").
 3. **Remembered.** The pick is remembered when you press **Receive** and the part is created, keyed by DigiKey's parameter ID, so it applies to every later new part with that DigiKey parameter. A pick on a card you never receive is not remembered.
 
-The **Parameter mapping** tab lists every remembered mapping with who picked it and when, and **Forget** removes one. A mapping whose template was deleted, disabled or set to another model type is dropped the next time it would be used.
+The **Settings > Parameter mapping** tab lists every remembered mapping with who picked it and when, and **Forget** removes one. A mapping whose template was deleted, disabled or set to another model type is dropped the next time it would be used.
 
 If two DigiKey parameters land on the same template, the first with a usable value fills it and the other says so.
 
