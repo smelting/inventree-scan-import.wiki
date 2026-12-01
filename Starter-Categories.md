@@ -68,13 +68,13 @@ DigiKey, LCSC and Mouser sometimes name the same parameter or category different
 - **Starter aliases.** A DigiKey or LCSC parameter whose name differs from the template's can still fill it. For example, DigiKey's "Breaking Capacity" fills **Breaking Capacity @ Rated Voltage**, and LCSC's "Power(Watts)" fills **Power (Watts)**. The card labels it *matched by starter alias*.
   - This happens only when you already have that template and it is enabled. A receive never creates a template.
   - A template with DigiKey's exact name, or your pick on the card, always wins. An alias wins over a mapping remembered from earlier.
-- **Suggested category.** Sometimes nobody has picked a category for a part's DigiKey or LCSC category yet. If exactly one of your starter leaves lists that category, the card preselects it and labels it *suggested by starter categories*.
+- **Suggested category.** Sometimes nobody has picked a category for a part's DigiKey, LCSC or Mouser category yet. If exactly one of your starter leaves lists that category, the card preselects it and labels it *suggested by starter categories*.
   - The bag cannot be received until you press **Use it** or pick another category. Your pick is then remembered as usual.
   - This works whether the tree sits at the top level or under a parent category.
 - **Names that differ between suppliers.** The leaf names stay the same, and a few descriptions explain the differences:
   - DigiKey and LCSC put ferrite beads under *Filters*.
   - DigiKey and LCSC use "Wire to Board" for screw terminal blocks. Those belong in **Connectors / Terminal Blocks**, not **Connectors / Wire-to-Board**.
-- **Mouser.** Mouser names are recorded in the tree only, because BinGoblin does not receive Mouser bags.
+- **Mouser.** Mouser's category names are used the same way: a Mouser bag whose category one starter leaf lists gets that leaf suggested.
 - **Sources.** DigiKey names come from open-source DigiKey tools. LCSC names come from LCSC's own product data. Mouser categories come from a Mouser category-tree export used by Binner.
 
 ### Who can create

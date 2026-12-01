@@ -5,10 +5,10 @@
 | DigiKey | Picked bag: 2D DataMatrix, `11Z` = `PICK` | Supported |
 | DigiKey | Prepacked bag: 2D DataMatrix, `11Z` = `PREPACK` | Supported |
 | DigiKey | 1D barcode with only the DigiKey part number (`…-ND`) | Supported |
-| Mouser | 2D label | Planned (milestone 4) |
+| Mouser | Bag: 2D DataMatrix, ISO/IEC 15434 with `1P`, `Q` and `11K` | Supported (0.12.0) |
 | LCSC | QR code on the bag `{pc:C…,pm:…,qty:…}` | Supported (0.6.0) |
 
-Scanning a Mouser label today shows an error and asks for manual entry. A Mouser part number typed by hand is accepted but not looked up, so it cannot be received yet.
+Mouser bags are looked up with Mouser's Search API, which needs a free key: see [[Mouser]].
 
 ## DigiKey 2D labels
 
@@ -52,6 +52,27 @@ Some scanners drop the GS separators. For picked labels, the plugin then recover
 
 A scan that is only a DigiKey part number (it ends in `-ND`) is accepted. It has no MPN, quantity or lot, so the quantity must be typed and duplicates cannot be detected.
 
+## Mouser 2D labels
+
+A Mouser bag's DataMatrix is ISO/IEC 15434 format `06`, like DigiKey's, with fields separated by GS. A scan is read as Mouser when it has `1P` and `11K` and none of DigiKey's own fields (`11Z`, `30P`, `1K`, `10K`, or a `-ND` part number).
+
+| Identifier | Meaning | Used for |
+|---|---|---|
+| `K` | Your purchase order number | Metadata |
+| `14K` | The line of your purchase order | Duplicate detection, metadata, tracking note |
+| `1P` | Manufacturer part number (MPN). Required. | Mouser lookup (exact), matching |
+| `P` | Your own part number, or the Mouser part number (`595-TCAN332DR`) when the order has one | The Mouser part number only when it has Mouser's form; otherwise kept as your part number |
+| `Q` | Quantity. Required. | Stock quantity |
+| `11K` | Mouser's sales order | Duplicate detection, metadata |
+| `4L` | Country of origin | Metadata |
+| `1V` | Manufacturer's name as Mouser prints it, often short ("TI") | Checked against Mouser's manufacturer name |
+| `10D` or `9D` | Date code (some labels) | Metadata |
+| `1T` | Lot (some labels) | Batch code |
+
+A field with another identifier, one identifier with two different values, or a missing `Q` marks the scan garbled. A Mouser scan whose GS separators were lost is refused: Mouser's fields have no fixed lengths, so they cannot be split again. Set the scanner to send GS ([[Scanner Setup]]).
+
+See [[Mouser]] for the lookup and what gets received.
+
 ## LCSC QR labels
 
 An LCSC bag's QR code is a list of `key:value` pairs, separated by commas and wrapped in braces:
@@ -88,4 +109,4 @@ LCSC reels and some warehouse stickers carry a short 1D barcode such as `X100000
 
 ## Manual entry
 
-Choose a supplier and type the supplier part number. A DigiKey part number that does not end in `-ND` gets a warning. An LCSC part number must be `C` followed by digits, and is looked up like a scanned one. No format check is made for Mouser.
+Choose a supplier and type the supplier part number. A DigiKey part number that does not end in `-ND` gets a warning. An LCSC part number must be `C` followed by digits, and is looked up like a scanned one. A Mouser part number (like `595-TCAN332DR`) is looked up with Mouser's Search API; it has no format check.

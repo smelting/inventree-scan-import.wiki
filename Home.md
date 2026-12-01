@@ -1,6 +1,6 @@
 # BinGoblin for InvenTree
 
-Scan the bags from your component orders with a USB barcode scanner. BinGoblin looks each one up at DigiKey or LCSC, matches it to your InvenTree parts and receives it into stock. There is no purchase order and no typing.
+Scan the bags from your component orders with a USB barcode scanner. BinGoblin looks each one up at DigiKey, Mouser or LCSC, matches it to your InvenTree parts and receives it into stock. There is no purchase order and no typing.
 
 ![The BinGoblin page (Scan tab) after scanning a DigiKey bag: the card shows what Receive will create, the part parameters from DigiKey, the category and the quantity](images/hero-scan-page-with-receive-plan.png)
 
@@ -26,7 +26,7 @@ Stock check and part check need **version 0.5.0** or later.
 ## Start here
 
 1. [[Installation]]
-2. [[DigiKey API Setup]] (LCSC needs no setup: [[LCSC]])
+2. [[DigiKey API Setup]] (LCSC needs no setup: [[LCSC]]; Mouser needs a free key: [[Mouser]])
 3. [[Scanner Setup]]: set up the scanner, with a guided wizard for the NETUM C750.
 4. [[Starter Categories]]: create a ready-made category tree with its parameter templates in one click.
 5. [[Parameters]]: create the parameter templates DigiKey's values fill, or adjust the starter ones.
@@ -40,7 +40,7 @@ Something wrong? See [[FAQ and Troubleshooting]].
 | Supplier | Decode labels | Look up and match | Receive | Check |
 |---|---|---|---|---|
 | DigiKey | Yes | Yes | Yes | Yes (0.5.0) |
-| Mouser | Planned | Planned | Planned | Planned |
+| Mouser | Yes (0.12.0) | Yes (0.12.0) | Yes (0.12.0) | Yes (0.12.0) |
 | LCSC | Yes (0.6.0) | Yes (0.6.0) | Yes (0.6.0) | Yes (0.6.0) |
 
 See [[Roadmap]].
@@ -53,5 +53,6 @@ See [[Roadmap]].
 - [[Starter Categories]]: the starter tree, its rules and every leaf's templates.
 - [[Supported Labels]]: the label formats and fields the plugin reads.
 - [[LCSC]]: LCSC bags, the lookup and its settings.
+- [[Mouser]]: Mouser bags, the Search API key, the lookup and its settings.
 - [[Design Decisions]]: the rules the plugin follows, and why.
 - [[Development]]: running the tests, the dev server and the wiki screenshots.

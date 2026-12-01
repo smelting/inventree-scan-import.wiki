@@ -83,7 +83,7 @@ Blocked cards never lead to receiving. Fix the cause, then rescan.
 | **Blocked: an InvenTree supplier part disagrees with DigiKey** | A DigiKey supplier part in InvenTree with this part number names another MPN or manufacturer, or has no manufacturer part. Fix that record in InvenTree. Both sides are shown. |
 | **Blocked: the DigiKey supplier company is unclear** | Several suppliers look like DigiKey. Set **DigiKey supplier company** in the plugin settings. |
 | **Nothing to look up** | The label has neither a DigiKey part number nor an MPN. |
-| **Supplier not supported yet** | Mouser and LCSC are not supported yet. |
+| **Supplier not supported yet** | A label from a supplier BinGoblin does not look up. DigiKey, Mouser and LCSC labels never get it. |
 | **DigiKey API credentials are not set** | See [[DigiKey API Setup]]. |
 | DigiKey errors | Refused credentials, rate limit, no answer, server error, rejected request, unreadable answer. A timeout, server error or rate limit offers **Retry**. |
 
@@ -111,7 +111,7 @@ Every card shows:
 <details>
 <summary>Manual entry, and typing next to a scanner</summary>
 
-If a label will not scan, choose the supplier and type the supplier part number. A DigiKey part number that does not end in `-ND` gets a warning. Mouser and LCSC part numbers can be entered but are not looked up yet.
+If a label will not scan, choose the supplier and type the supplier part number. A DigiKey part number that does not end in `-ND` gets a warning. Mouser and LCSC part numbers are looked up like scanned ones.
 
 Text boxes on the page (answers, quantity, picker searches) are for typing by hand. If a burst of keys at scanner speed lands in one of them, or a Ctrl chord or Alt code that only a scanner sends, it is moved to the scan input. The box keeps what you typed by hand.
 

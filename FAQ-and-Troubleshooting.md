@@ -43,7 +43,7 @@ The scanner is typing Alt codes or Ctrl chords and a key got stuck. Switch the s
 A scanner-speed burst in an answer, quantity or search box is moved to the scan input. What you typed by hand stays.
 
 **Can I scan Mouser or LCSC bags?**
-Not yet. They are planned for milestone 4. See [[Roadmap]].
+Yes. LCSC bags need nothing to set up ([[LCSC]]). Mouser bags need a free Mouser Search API key ([[Mouser]]).
 
 ## Lookup
 

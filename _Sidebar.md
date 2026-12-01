@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[DigiKey API Setup]]
 - [[LCSC]]
+- [[Mouser]]
 - [[Scanner Setup]]
 - [[Starter Categories]]
 - [[Parameters]]

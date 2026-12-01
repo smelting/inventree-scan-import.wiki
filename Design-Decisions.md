@@ -87,7 +87,14 @@ See [[Check Mode]].
 | Photo | Add is ticked for a part without an image; replace is unticked. The same download rules as receiving. |
 | Retries | A client id per submission; a retry answers what was written and writes nothing. |
 
+## Mouser (0.12.0)
+
+- **Exact MPN only.** Mouser's Search API is asked with the option Exact, and only a part whose MPN equals the label's 1P, letter for letter, counts. Several Mouser part numbers for one MPN are listed for the user to pick.
+- **The label's 1V and Mouser's manufacturer must be one company.** Mouser prints short names ("TI"). The two names count as one company only when both lead to the same InvenTree manufacturer by exact name or a remembered pick. Otherwise the user confirms Mouser's company once, and the pick is remembered for both names. Names are never matched by similarity.
+- **Ids from names.** Mouser sends no ids for manufacturers, categories or attributes, while remembered choices are keyed by id. BinGoblin derives an id from the exact name (the first 48 bits of its SHA-256), so only exactly the same name shares a remembered choice.
+- **Receipt key = sales order + order line + MPN** (`11K`, `14K`, `1P`). One Mouser bag holds one line of one sales order: a reprinted label gives the same key, and a second line of the same part is another bag. The label has no bag id, unlike LCSC's `pdi`.
+- **Request limits.** Mouser allows 30 searches a minute and 1,000 a day per key; BinGoblin counts its own requests against both and refuses beyond them without asking Mouser. Answers are kept for an hour; failures are not kept.
+
 ## Later
 
 - Checking out stock from a rescan on the scan page is planned for later; stock counts are done in [[Check Mode]]. A part check button on the part page and a bulk part check may reuse the same code.
-- Mouser labels are the rest of milestone 4.
