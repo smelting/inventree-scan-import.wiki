@@ -21,6 +21,10 @@ The card says what **Receive** will create and what it will reuse, with the part
 - **Yellow**: a question. Answer it on the card.
 - **Red**: blocked. Fix the cause and rescan.
 
+When the part already has stock, an **Already in stock** box on the card says where it is, with each location opening in a new tab. If the bag's location is none of those, the box says so, and **Receive into** changes this card's location only (not the page's). The box needs the InvenTree permission to view stock, and a new part shows nothing.
+
+![The Already in stock box on an Add stock card: 3650 on Shelf A and 400 in Drawer 3, a notice that the bag goes to the receiving bench, and a Receive into button for each location](images/receive-existing-stock-hint.png)
+
 ## 3. Receive
 
 Press **Receive**. Nothing is written before that. The card turns green and folds to one line:
