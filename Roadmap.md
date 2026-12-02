@@ -8,7 +8,9 @@
 | 4 | LCSC labels ([[LCSC]]) | Done in 0.6.0 |
 | 4 | Mouser labels ([[Mouser]]) | Done in 0.12.0 |
 | 5 | [[Check Mode]]: stock check and part check on the scan page | Done in 0.5.0 |
-| Later | Part check button on the part page, bulk part check, check out stock from a rescan | Planned |
+| 8 | [[MPN Search]]: bags with no supplier label | Done in 0.16.0 |
+| 9 | [[Part Page]]: fill a part from its supplier on InvenTree's part page | Done in 0.17.0 |
+| Later | Bulk part check, check out stock from a rescan | Planned |
 
 ## Not planned yet
 

@@ -11,6 +11,7 @@
 - [[Scanning and Receiving]]
 - [[MPN Search]] (bags with no supplier label)
 - [[Check Mode]] (stock check, part check)
+- [[Part Page]] (fill a part from its supplier)
 - [Garbled scans](FAQ-and-Troubleshooting#garbled-scans)
 
 **Reference**

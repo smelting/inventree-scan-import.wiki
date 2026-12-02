@@ -114,6 +114,20 @@ See [[Check Mode]].
 | A typed manufacturer only when no supplier lists the MPN, and never remembered | It has no supplier id to remember it by. |
 | LCSC is not searched | LCSC searches by MPN only through its keyed partner API; BinGoblin uses only LCSC's public data. |
 
+## Fill from supplier on the part page (0.17.0)
+
+| Rule | Why |
+|---|---|
+| The panel only reuses Part check: the part's own supplier or manufacturer part stands in for the label, and identify, the matcher and the apply code are the scan's | One identity rule everywhere; the part page cannot identify a product a scan would not. |
+| The server turns the picked source into the lookup; the browser sends only which of the part's sources (a key) and its ticks | The browser is not trusted with a part number or a part id. A key that is no longer the part's is refused. |
+| Default: the one DigiKey supplier part, else the one Mouser, else the one LCSC, else the one manufacturer part (by MPN) | DigiKey's data is the richest; a supplier part number is more specific than an MPN search. |
+| Two of the first kind present means no default, and the user picks | Cut tape and reel, or two MPNs, are not guessed between. |
+| The product must be this very part, identified for certain; otherwise nothing is offered | A supplier part pointing at another part's product is a data error to fix in InvenTree, not to fill from. |
+| An MPN source searches only under the part's own InvenTree manufacturer | The part already says who makes it; another manufacturer's product with the same MPN is another part. |
+| Preview is refused when DigiKey's daily requests are down to the reserve; Apply is not | The reserve is for scanning; an Apply after a preview finishes what the user started, and DigiKey's answer is cached for an hour. |
+| No automatic page reload after Apply; a button does it | Reloading the part remounts the panel, which would hide the list of what changed. |
+| The record is Part check's, plus `filled_on_part_page` and the source | One history shape for both ways of checking a part. |
+
 ## Later
 
-- Checking out stock from a rescan on the scan page is planned for later; stock counts are done in [[Check Mode]]. A part check button on the part page and a bulk part check may reuse the same code.
+- Checking out stock from a rescan on the scan page is planned for later; stock counts are done in [[Check Mode]]. A bulk part check may reuse the same code as the [[Part Page]] panel.

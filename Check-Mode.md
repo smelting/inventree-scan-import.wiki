@@ -4,6 +4,8 @@
 
 Check mode uses the scan page for bags you already have in InvenTree. Switch the toggle at the top of the **Scan** tab, then scan.
 
+No bag at hand? The part check also runs from InvenTree's own part page: [[Part Page]] (0.17.0).
+
 ![The scan page with the Receive, Stock check and Part check toggle](images/scan-page-receive-mode.png)
 
 | Mode | A scan... | Writes when you press | Needs |
@@ -117,6 +119,6 @@ Check mode never:
 - overwrites a different value you did not tick;
 - guesses which part or stock item a bag is.
 
-The API is documented in [docs/api/check.md](https://github.com/smelting/inventree-bingoblin/blob/main/docs/api/check.md). The same plan and apply code is meant to back a later part-page button and a bulk check.
+The API is documented in [docs/api/check.md](https://github.com/smelting/inventree-bingoblin/blob/main/docs/api/check.md). The same plan and apply code backs the "Fill from supplier" panel on the part page ([[Part Page]]) and is meant to back a later bulk check.
 
 </details>

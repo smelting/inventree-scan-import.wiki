@@ -18,6 +18,8 @@ Stock check and part check need **version 0.5.0** or later.
 
 No supplier label on the bag? Type its manufacturer part number: [[MPN Search]] (0.16.0).
 
+No bag at all? Fill a part from its supplier on InvenTree's own part page: [[Part Page]] (0.17.0).
+
 ## The working principle
 
 - **Identity first.** Getting the component right matters more than anything else.
