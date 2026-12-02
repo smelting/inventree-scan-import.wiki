@@ -16,6 +16,8 @@ The key is a protected setting: InvenTree does not show it again once saved, and
 
 Mouser allows 30 searches a minute and 1,000 a day per key. BinGoblin stays below both on its own (see [How BinGoblin asks Mouser](#how-bingoblin-asks-mouser)).
 
+With a key set, Mouser is also searched for a typed manufacturer part number; see [[MPN Search]].
+
 ## What happens when you scan a Mouser bag
 
 | Step | What BinGoblin does |

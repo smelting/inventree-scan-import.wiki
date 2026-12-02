@@ -101,6 +101,19 @@ See [[Check Mode]].
 - **Receipt key = sales order + order line + MPN** (`11K`, `14K`, `1P`). One Mouser bag holds one line of one sales order: a reprinted label gives the same key, and a second line of the same part is another bag. The label has no bag id, unlike LCSC's `pdi`.
 - **Request limits.** Mouser allows 30 searches a minute and 1,000 a day per key; BinGoblin counts its own requests against both and refuses beyond them without asking Mouser. Answers are kept for an hour; failures are not kept.
 
+## MPN search (0.16.0)
+
+| Rule | Why |
+|---|---|
+| Only an exact MPN counts, case and surrounding spaces aside | `#PBF`, `-TR` and similar suffixes are different parts. Near misses are never shown. |
+| Grouped by manufacturer; several are picked by the user, nothing preselected | The same MPN can belong to two manufacturers. |
+| One manufacturer is taken without asking only when every supplier answered completely | A failed supplier or a cut-short list might hide a second manufacturer. |
+| An unknown manufacturer spelt two ways stays two groups | Names are never merged by similarity. |
+| No supplier part unless ticked | The bag did not come from a supplier; a supplier part would claim it did. |
+| No receipt key, no "already received" warning | Nothing on a typed MPN names the bag. |
+| A typed manufacturer only when no supplier lists the MPN, and never remembered | It has no supplier id to remember it by. |
+| LCSC is not searched | LCSC searches by MPN only through its keyed partner API; BinGoblin uses only LCSC's public data. |
+
 ## Later
 
 - Checking out stock from a rescan on the scan page is planned for later; stock counts are done in [[Check Mode]]. A part check button on the part page and a bulk part check may reuse the same code.

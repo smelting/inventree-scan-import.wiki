@@ -76,4 +76,4 @@ Every one of them blocks the card. Nothing is written.
 - `GET https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=<C-number>`: the product data LCSC's own product page uses.
 - The request names BinGoblin (`User-Agent: BinGoblin/<version> (InvenTree plugin)`) and nothing about you or your InvenTree.
 - At most 30 lookups a minute per server process. Each answer, including "no such part", is kept for 15 minutes, so rescanning the same bag does not ask again.
-- LCSC cannot be searched by MPN, so a typed C-number is checked (`C` followed by digits) and looked up; there is no search.
+- LCSC cannot be searched by MPN, so a typed C-number is checked (`C` followed by digits) and looked up; there is no search. An [[MPN Search]] therefore shows LCSC as "cannot search by MPN".

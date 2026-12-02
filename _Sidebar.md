@@ -9,6 +9,7 @@
 - [[Starter Categories]]
 - [[Parameters]]
 - [[Scanning and Receiving]]
+- [[MPN Search]] (bags with no supplier label)
 - [[Check Mode]] (stock check, part check)
 - [Garbled scans](FAQ-and-Troubleshooting#garbled-scans)
 

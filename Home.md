@@ -16,6 +16,8 @@ A toggle at the top of the **Scan** tab in **BinGoblin** picks what a scan does.
 
 Stock check and part check need **version 0.5.0** or later.
 
+No supplier label on the bag? Type its manufacturer part number: [[MPN Search]] (0.16.0).
+
 ## The working principle
 
 - **Identity first.** Getting the component right matters more than anything else.
