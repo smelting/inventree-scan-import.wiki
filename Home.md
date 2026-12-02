@@ -30,7 +30,7 @@ No bag at all? Fill a part from its supplier on InvenTree's own part page: [[Par
 ## Start here
 
 1. [[Installation]]
-2. [[DigiKey API Setup]] (LCSC needs no setup: [[LCSC]]; Mouser needs a free key: [[Mouser]])
+2. [[DigiKey API Setup]] (LCSC needs no setup: [[LCSC]]; Mouser needs a free key: [[Mouser]]; TI's own labels use DigiKey: [[TI Labels]])
 3. [[Scanner Setup]]: set up the scanner, with a guided wizard for the NETUM C750.
 4. [[Starter Categories]]: create a ready-made category tree with its parameter templates in one click.
 5. [[Parameters]]: create the parameter templates DigiKey's values fill, or adjust the starter ones.
@@ -46,6 +46,7 @@ Something wrong? See [[FAQ and Troubleshooting]].
 | DigiKey | Yes | Yes | Yes | Yes (0.5.0) |
 | Mouser | Yes (0.12.0) | Yes (0.12.0) | Yes (0.12.0) | Yes (0.12.0) |
 | LCSC | Yes (0.6.0) | Yes (0.6.0) | Yes (0.6.0) | Yes (0.6.0) |
+| TI 2D label (as DigiKey) | Yes (0.19.0) | Yes (0.19.0) | Yes (0.19.0) | Not yet |
 
 See [[Roadmap]].
 
@@ -58,5 +59,6 @@ See [[Roadmap]].
 - [[Supported Labels]]: the label formats and fields the plugin reads.
 - [[LCSC]]: LCSC bags, the lookup and its settings.
 - [[Mouser]]: Mouser bags, the Search API key, the lookup and its settings.
+- [[TI Labels]]: Texas Instruments' own 2D labels, received as DigiKey parts.
 - [[Design Decisions]]: the rules the plugin follows, and why.
 - [[Development]]: running the tests, the dev server and the wiki screenshots.

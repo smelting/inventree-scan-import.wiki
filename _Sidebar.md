@@ -5,6 +5,7 @@
 - [[DigiKey API Setup]]
 - [[LCSC]]
 - [[Mouser]]
+- [[TI Labels]]
 - [[Scanner Setup]]
 - [[Starter Categories]]
 - [[Parameters]]

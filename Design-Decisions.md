@@ -101,6 +101,19 @@ See [[Check Mode]].
 - **Receipt key = sales order + order line + MPN** (`11K`, `14K`, `1P`). One Mouser bag holds one line of one sales order: a reprinted label gives the same key, and a second line of the same part is another bag. The label has no bag id, unlike LCSC's `pdi`.
 - **Request limits.** Mouser allows 30 searches a minute and 1,000 a day per key; BinGoblin counts its own requests against both and refuses beyond them without asking Mouser. Answers are kept for an hour; failures are not kept.
 
+## TI 2D labels (0.19.0)
+
+| Rule | Why |
+|---|---|
+| A TI label is found at DigiKey by its exact `1P` with manufacturer named exactly **Texas Instruments**, and received as a DigiKey part. | The label names no supplier part; DigiKey gives the supplier part, parameters, photo and prices. Mouser and LCSC are not asked; there is no TI API. |
+| `1P` is kept letter for letter, suffix included; letter case aside it must equal DigiKey's MPN. | `TL082IDR` and `TL082ID` are different orderable parts. |
+| `P` is never the MPN. | On a TI label `P` is the customer's own number. |
+| The DigiKey packaging is always picked by the user. | The label does not say whether the bag is Cut Tape, Tape & Reel or Digi-Reel. |
+| No exact match blocks the card; nothing is received. | Nothing is guessed. The lot, date code and ship trace code stay visible. |
+| A TI lookup is refused while fewer than 100 DigiKey requests are left today. | The same reserve as the DigiKey parameter fallback keeps requests for DigiKey bags. |
+| Receipt key = `1P` + `1T` + `31T` (**provisional**). | `1T` is TI's ship trace code, one per shipping container; real scans will confirm it. |
+| `23L` alpha-3 is converted with an explicit table; an unknown code is kept. | No guessing of countries. |
+
 ## MPN search (0.16.0)
 
 | Rule | Why |

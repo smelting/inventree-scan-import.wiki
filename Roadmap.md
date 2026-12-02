@@ -11,6 +11,7 @@
 | 8 | [[MPN Search]]: bags with no supplier label | Done in 0.16.0 |
 | 9 | [[Part Page]]: fill a part from its supplier on InvenTree's part page | Done in 0.17.0 |
 | 10 | [[Pricing]]: supplier price breaks on receive and check, and a periodic refresh | Done in 0.18.0 |
+| 11 | [[TI Labels]]: TI 2D labels, received as DigiKey parts | Done in 0.19.0 |
 | Later | Bulk part check, check out stock from a rescan | Planned |
 
 ## Not planned yet

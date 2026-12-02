@@ -7,6 +7,7 @@
 | DigiKey | 1D barcode with only the DigiKey part number (`…-ND`) | Supported |
 | Mouser | Bag: 2D DataMatrix, ISO/IEC 15434 with `1P`, `Q` and `11K` | Supported (0.12.0) |
 | LCSC | QR code on the bag `{pc:C…,pm:…,qty:…}` | Supported (0.6.0) |
+| Texas Instruments | TI 2D label: DataMatrix, ISO/IEC 15434 with `V0033317` and `1P` | Supported (0.19.0), received as a DigiKey part |
 
 Mouser bags are looked up with Mouser's Search API, which needs a free key: see [[Mouser]].
 
@@ -72,6 +73,10 @@ A Mouser bag's DataMatrix is ISO/IEC 15434 format `06`, like DigiKey's, with fie
 A field with another identifier, one identifier with two different values, or a missing `Q` marks the scan garbled. A Mouser scan whose GS separators were lost is refused: Mouser's fields have no fixed lengths, so they cannot be split again. Set the scanner to send GS ([[Scanner Setup]]).
 
 See [[Mouser]] for the lookup and what gets received.
+
+## TI 2D labels
+
+Texas Instruments' own label is ISO/IEC 15434 format `06` too, with TI's supplier id `V0033317`. `1P` is the TI part number (the MPN, suffix kept), `1T` the ship trace code, `31T` the lot. See [[TI Labels]] for every field and how the bag is received as a DigiKey part.
 
 ## LCSC QR labels
 
