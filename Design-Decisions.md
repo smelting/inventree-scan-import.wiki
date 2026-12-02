@@ -22,7 +22,7 @@ These are the rules the plugin follows. They put correct component identity abov
 | DigiKey does not know the label's part number (for example an old number that DigiKey renamed) | Search by the label's MPN. If there is no MPN or no exact match, ask the user to type the MPN. |
 | An MPN search finds several exact matches | Up to 5: show them and let the user pick. More: "too many matches", and the user narrows by manufacturer name. Nothing is picked automatically. |
 | The label's MPN differs from DigiKey's, or its DigiKey part number is not one of the product's variants | Block, showing both values. Each difference is a row; the user picks the label's or DigiKey's value per row (or types the MPN). Nothing is preselected. An MPN difference also needs "I checked the bag". A DigiKey part number that differs only in its packaging code (`-1-ND` Cut Tape, `-2-ND` Tape & Reel, `-6-ND` Digi-Reel; same base, same MPN) is explained as a packaging variant. The server re-checks every choice against a fresh lookup, and the choices are recorded in the stock item metadata and tracking note. |
-| Region, language, currency | US, English, USD. Pricing is out of scope for now. |
+| Region, language, currency | US, English, USD. The prices are saved in USD ([[Pricing]]). |
 | DigiKey account ID | Not set. Lookups use public pricing. |
 | Credentials | Protected plugin settings in the Admin Center. |
 
@@ -78,7 +78,7 @@ When the user picks an existing manufacturer for a DigiKey manufacturer whose na
 | DigiKey fallback (0.13.0) | Only for an LCSC or Mouser bag, only for templates still empty, and only with DigiKey credentials and at least 100 requests of DigiKey's daily quota left for DigiKey bags. One keyword search for the exact MPN; a product counts only when its MPN is letter for letter the same and its manufacturer is the same InvenTree company. Packaging variants must agree on a value. It fills parameters only: no DigiKey supplier part, name or identity comes from it. The values are labelled "from DigiKey" and the stock note names them; the search is cached for an hour; when it cannot run, the card says why in one line and the receive goes ahead. |
 | One template per quantity (0.15.0) | Matching order: the category's templates (by alias or merged name, exact name, the one template of the same quantity, a remembered mapping), then templates outside the category only if nothing in it matched. An alias of a category template never fills another template by exact name. No template and no quantity is filled twice; the supplier's value beats the DigiKey fallback. Before a category is picked the matches are provisional and are matched again. Part check uses the same rules. |
 | Duplicate templates (0.15.0) | Settings > Duplicate parameters merges a duplicate ("Package") into its canonical template ("Package / Case"). The preview ticks nothing; a conflict is never merged (the part keeps both). Merging needs `part.change`, moving category links `part_category.change`; each merge is recorded with who and when, and the name fills the canonical template in later scans until the record is forgotten. A merge never deletes a template: deleting is a separate, typed confirmation, for staff, only once nothing uses it. |
-| Out of scope for now | Pricing and undo. The datasheet is attached to a new part as a link. |
+| Out of scope for now | Undo. The datasheet is attached to a new part as a link. |
 
 ## Check mode
 
@@ -127,6 +127,33 @@ See [[Check Mode]].
 | Preview is refused when DigiKey's daily requests are down to the reserve; Apply is not | The reserve is for scanning; an Apply after a preview finishes what the user started, and DigiKey's answer is cached for an hour. |
 | No automatic page reload after Apply; a button does it | Reloading the part remounts the panel, which would hide the list of what changed. |
 | The record is Part check's, plus `filled_on_part_page` and the source | One history shape for both ways of checking a part. |
+
+## Pricing (0.18.0)
+
+```mermaid
+flowchart LR
+    S["Supplier answer"] -->|"prices"| R["Replace all breaks"]
+    S -->|"no prices / error / no answer"| K["Keep the old breaks"]
+    S -->|"obsolete / SKU not listed"| F["Flag, keep the old breaks"]
+```
+
+| Rule | Why |
+|---|---|
+| Prices are InvenTree's own supplier price breaks; no parallel store | InvenTree's part pricing, purchase orders and BOM costing then use them, with InvenTree's currency handling. |
+| The supplier's own currency, never converted | A conversion would bake in one day's exchange rate; InvenTree converts when it prices. |
+| A currency InvenTree has not enabled is not stored | InvenTree could not convert it. |
+| Replace, never merge; keep the old prices on no answer, an error or no prices | A merged list would mix two days' prices; an empty answer is no reason to forget the last known ones. |
+| Only the exact SKU's price list; the refresh never looks up by MPN | The SKU is the supplier part's identity. A product that no longer lists it is flagged for a person to look at, never re-identified. |
+| Nothing but the price breaks, the metadata and a flagged Note change | Identity fields (SKU, part, supplier, manufacturer part, packaging, pack quantity) are never touched. |
+| The Note is written only when empty or still BinGoblin's | A note someone typed is theirs. |
+| Prices on receive and check need `purchase_order.add` and `purchase_order.delete`, and are skipped without them | InvenTree's own rule for price breaks; a missing price permission must not stop a receive. |
+| Prices are saved on Receive, Record count or Apply, never on a scan | Nothing is written before the user confirms. |
+| The refresh is off by default | It spends the supplier's daily quota. |
+| Every 30 minutes a small batch: 50 DigiKey, 25 Mouser, 25 LCSC; at most 900 per supplier per day; a run stops after 45 seconds | Spread over the day, it never starves scanning of quota and never holds a worker long (InvenTree's worker timeout is 90 seconds). |
+| DigiKey stops when DigiKey itself reports 100 or fewer requests left today | Its count includes the bag lookups, which BinGoblin cannot see otherwise; the 100 are kept for scanning. |
+| Never-asked parts first, then the oldest last attempt; a failed attempt waits a full interval | Every part gets its turn; a part that always fails cannot block the others. |
+| Inactive supplier parts are skipped | They are not bought any more. |
+| One run at a time, with a lock that a killed worker's run gives up after 5 minutes | Refresh now and the schedule must not ask twice. |
 
 ## Later
 

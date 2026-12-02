@@ -10,13 +10,13 @@
 | 5 | [[Check Mode]]: stock check and part check on the scan page | Done in 0.5.0 |
 | 8 | [[MPN Search]]: bags with no supplier label | Done in 0.16.0 |
 | 9 | [[Part Page]]: fill a part from its supplier on InvenTree's part page | Done in 0.17.0 |
+| 10 | [[Pricing]]: supplier price breaks on receive and check, and a periodic refresh | Done in 0.18.0 |
 | Later | Bulk part check, check out stock from a rescan | Planned |
 
 ## Not planned yet
 
 These are out of scope for now. They may come later:
 
-- pricing;
 - undo of a receive from the plugin;
 - an override for a label that disagrees with DigiKey.
 

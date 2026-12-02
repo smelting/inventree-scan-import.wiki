@@ -19,8 +19,9 @@ Only what is missing is created. Existing records are reused.
 | **Manufacturer part** | For a new part | The manufacturer and MPN, linked to the part. |
 | **DigiKey supplier part** | Unless one is reused | SKU = the DigiKey part number, DigiKey's packaging name, the DigiKey product page link and the description, linked to the manufacturer part. |
 | **Stock item** | Always, one per bag | See below. |
+| **Supplier price breaks** | When the supplier gave prices for the bag's SKU and you have `purchase_order.add` and `purchase_order.delete` | The supplier part's price breaks become the supplier's, in its currency. See [[Pricing]]. |
 
-Not created: pricing, parameter templates. A receive never changes an existing part's image or parameters; a part check in [[Check Mode]] writes only what you tick.
+Not created: parameter templates. A receive never changes an existing part's image or parameters; a part check in [[Check Mode]] writes only what you tick.
 
 ## Part parameters
 

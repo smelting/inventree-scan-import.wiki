@@ -44,7 +44,7 @@ The plugin needs to know which InvenTree supplier company is DigiKey, so it can 
 ## What the lookups use
 
 - Locale: DigiKey US, English, USD.
-- No account ID, so public pricing. Pricing is not used yet.
+- No account ID, so public pricing. The prices are saved as supplier price breaks; see [[Pricing]].
 - Each request times out after 10 seconds.
 - DigiKey's daily request limit and the remaining count are shown on every card.
 
