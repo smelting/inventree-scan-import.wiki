@@ -111,7 +111,8 @@ See [[Check Mode]].
 | The DigiKey packaging is always picked by the user. | The label does not say whether the bag is Cut Tape, Tape & Reel or Digi-Reel. |
 | No exact match blocks the card; nothing is received. | Nothing is guessed. The lot, date code and ship trace code stay visible. |
 | A TI lookup is refused while fewer than 100 DigiKey requests are left today. | The same reserve as the DigiKey parameter fallback keeps requests for DigiKey bags. |
-| Receipt key = `1P` + `1T` + `31T` (**provisional**). | `1T` is TI's ship trace code, one per shipping container; real scans will confirm it. |
+| Receipt key = `1P` + `1T` + `31T` (**provisional**). | `1T` is TI's ship trace code, one per shipping container. Six real labels from different orders each had their own `1T`; whether one order's bags share a `1T` is still open. |
+| `7K` and `N` are accepted but not used (0.19.1); any other unknown identifier still marks the scan garbled. | Real TI-store labels end with an empty `7K` and `N00`. TI's specification does not explain them, so they get no meaning. |
 | `23L` alpha-3 is converted with an explicit table; an unknown code is kept. | No guessing of countries. |
 
 ## MPN search (0.16.0)
