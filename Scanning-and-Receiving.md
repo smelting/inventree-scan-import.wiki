@@ -115,6 +115,8 @@ If a label will not scan, choose the supplier and type the supplier part number.
 
 Text boxes on the page (answers, quantity, picker searches) are for typing by hand. If a burst of keys at scanner speed lands in one of them, or a Ctrl chord or Alt code that only a scanner sends, it is moved to the scan input. The box keeps what you typed by hand.
 
+After you click, tick or pick something on a card, the scan input gets the focus back so the next scan lands there, but the page stays where you are. Only **Receive** takes you back to the top, to the scan input (from 0.19.2).
+
 </details>
 
 <details>
